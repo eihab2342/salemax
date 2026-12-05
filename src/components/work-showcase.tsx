@@ -12,13 +12,13 @@ export function WorkShowcase({ content, context }: { content: Content; context: 
     <div className="work-showcase-grid">{content.items?.map((item, i) => {
       const src = safeUrl(item.image), image = src && /^(https?:\/\/|\/)/i.test(src) ? src : undefined;
       const href = siteHref(item.url, context);
-      return <article className="work-showcase-card" key={i}>
+      return <article className="work-showcase-card" data-section-motion={image ? 'none' : undefined} key={i}>
         <div className="work-showcase-banner" data-has-image={!!image}>
           {image ? <img src={image} alt={item.alt || ''} loading="lazy" /> : <div className="work-showcase-art" aria-hidden="true"><Icon name={item.icon || 'code'} size={110} /><i /><i /></div>}
-          {(content.banner_titles !== false || !image) && <div className="work-showcase-banner-copy">{item.category && <span>{item.category}</span>}{item.title && <h3>{item.title}</h3>}</div>}
+          {!image && <div className="work-showcase-banner-copy">{item.category && <span>{item.category}</span>}{item.title && <h3>{item.title}</h3>}</div>}
         </div>
         <div className="work-showcase-copy">
-          {content.banner_titles === false && image && item.title && <h3>{item.title}</h3>}
+          {image && item.title && <h3>{item.title}</h3>}
           {item.description && <p>{item.description}</p>}
           {href && <Link href={href} className="work-showcase-link">{item.link_label || (context.locale === 'en' ? 'Explore our work' : 'شوف أعمالنا')}<Icon name="arrow" size={20} /></Link>}
         </div>
