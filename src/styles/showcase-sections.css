@@ -26,7 +26,7 @@
 .wall-section{padding:0!important;overflow:hidden}
 .wall{position:relative;isolation:isolate;display:grid;place-items:center;min-height:clamp(640px,100svh,1050px);overflow:hidden}
 .wall-scene{position:absolute;inset:0;z-index:-2;perspective:1700px;overflow:hidden}
-.wall-stage{--wall-x:24deg;--wall-z:-14deg;--wall-gap:clamp(14px,1.8vw,30px);position:absolute;left:50%;top:50%;width:128%;height:220%;translate:-50% -50%;display:grid;grid-template-columns:repeat(var(--wall-columns,5),minmax(0,1fr));gap:var(--wall-gap);transform:rotateX(var(--wall-x)) rotateZ(var(--wall-z));transform-style:preserve-3d}
+.wall-stage{--wall-x:24deg;--wall-z:-14deg;--wall-gap:clamp(14px,1.8vw,30px);position:absolute;left:50%;top:50%;width:128%;height:220%;translate:-50% -50%;display:grid;grid-template-columns:repeat(var(--wall-columns,5),minmax(0,1fr));gap:var(--wall-gap);transform:rotateX(var(--wall-x)) rotateZ(var(--wall-z)) scale(var(--wall-s,1));transform-style:preserve-3d}
 .wall[data-tilt=subtle] .wall-stage{--wall-x:12deg;--wall-z:-8deg}
 .wall[data-tilt=strong] .wall-stage{--wall-x:34deg;--wall-z:-20deg}
 .wall-lane{min-width:0}

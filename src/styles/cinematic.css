@@ -326,3 +326,25 @@
   .cxh-chip-0{top:-9%;inset-inline-end:2%}.cxh-chip-1{top:auto;bottom:-18%;inset-inline-start:30%}
 }
 @media(prefers-reduced-motion:reduce){.cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage,.cxh-side,.cxh-chip){animation:none!important}}
+
+/* ── GSAP motion engine (components/cinematic-motion.tsx) ───────────────────────── */
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
+.lenis.lenis-stopped{overflow:hidden}
+/* GSAP owns the choreography: switch off the CSS reveal keyframes so the two never fight. */
+.website[data-design=cinematic][data-gsap=on] .motion-reveal{animation:none!important;opacity:1;transform:none}
+.website[data-design=cinematic][data-gsap=on] .cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage){animation:none}
+.cx-line-mask{padding-block:.1em .14em;margin-block:-.1em -.14em}
+.cx-line{will-change:transform}
+/* Magnetic buttons ride on `translate`, so hover `transform`s still compose. */
+.website[data-design=cinematic][data-gsap=on] :is(.button,.project-card-button,.service-grid-button){translate:var(--mag-x,0) var(--mag-y,0)}
+/* Cursor follower */
+.cx-cursor{position:fixed;left:0;top:0;z-index:90;width:0;height:0;pointer-events:none}
+.cx-cursor::before{content:'';position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;background:var(--primary);box-shadow:0 0 24px var(--primary);transition:transform .45s var(--cx-ease),opacity .3s,background .3s}
+.cx-cursor-label{position:absolute;display:grid;place-items:center;width:96px;height:96px;left:-48px;top:-48px;border-radius:50%;background:color-mix(in srgb,var(--primary) 88%,transparent);color:#fff;font-size:14px;font-weight:700;transform:scale(0);transition:transform .5s var(--cx-ease);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cx-cursor[data-state=link]::before{transform:scale(3.4);opacity:.22}
+.cx-cursor[data-state=view]::before{transform:scale(0)}
+.cx-cursor[data-state=view] .cx-cursor-label{transform:scale(1)}
+.cx-cursor[data-state=hidden]{opacity:0}
+@media(hover:none),(pointer:coarse){.cx-cursor{display:none}}

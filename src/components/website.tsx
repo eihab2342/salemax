@@ -10,6 +10,7 @@ import { ExperienceEffects } from './experience-effects';
 import { VisitTracker } from './visit-tracker';
 import { useVisitorTheme } from './visitor-theme';
 import { CinematicBackdrop } from './cinematic-backdrop';
+import { CinematicMotion } from './cinematic-motion';
 
 export function Website({ site }: { site: SiteData }) {
   const theme = site.settings.theme;
@@ -37,6 +38,7 @@ export function Website({ site }: { site: SiteData }) {
     <Header settings={site.settings} context={site.context} />
     <main id="main-content">{!site.page.sections.some(section => section.type === 'hero' || section.type === 'project_detail') && <h1 className="visually-hidden">{site.page.title}</h1>}{site.page.sections.map((section, index) => section.is_visible === false ? null : <SectionRenderer key={`${section.type}-${index}`} section={section} index={index} site={site} />)}</main>
     <Footer settings={site.settings} context={site.context} />
+    {design === 'cinematic' && !site.context.preview && <CinematicMotion key={`${site.context.locale}:${site.page.title}`} />}
     {site.context.preview && site.settings.interface?.preview_label && <div className="draft-indicator"><i />{site.settings.interface.preview_label}</div>}
   </div>;
 }

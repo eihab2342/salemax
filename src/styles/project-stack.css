@@ -23,6 +23,6 @@
 }
 /* Desktop: never let one tall card switch the stacking effect off — cap it to the viewport. */
 @media(min-width:768px){
-  .project-stack .project-stack-face{max-height:calc(100svh - var(--stack-top) - var(--project-stack-last-offset,3)*var(--stack-step) - 34px);overflow:auto;scrollbar-width:thin}
-  .project-stack .project-card-media{height:min(460px,calc(100svh - 350px),100%)}
+  .project-stack .project-stack-face{max-height:calc(100svh - var(--stack-top) - var(--project-stack-last-offset,3)*var(--stack-step) - 34px);overflow:auto;scrollbar-width:none}
+  .project-stack .project-stack-face::-webkit-scrollbar{display:none}
 }
