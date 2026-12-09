@@ -41,13 +41,13 @@ export type Seo = { title?: string; description?: string; image?: string; noinde
 export type PageData = { slug: string; title: string; locale: string; seo?: Seo | null; sections: Section[] };
 export type Settings = {
   motion?: MotionSettings;
-  brand?: { name?: string; tagline?: string; logo?: string; favicon?: string; direction?: string };
+  brand?: { name?: string; tagline?: string; logo?: string; logo_dark?: string; favicon?: string; direction?: string };
   navigation?: { items?: NavItem[]; buttons?: ButtonData[] };
   footer?: { layout?: 'directory' | 'classic'; title?: string; social_title?: string; hide_wordmark?: boolean; description?: string; copyright?: string; columns?: { title?: string; hidden?: boolean; links?: NavItem[] }[]; legal_links?: NavItem[] };
   utilities?: { show_booking?: boolean; booking_label?: string; show_call?: boolean; call_label?: string; show_login?: boolean; login_label?: string; show_whatsapp?: boolean; whatsapp_label?: string; floating_position?: 'right' | 'left'; show_theme_toggle?: boolean; light_label?: string; dark_label?: string };
   contact?: { email?: string; phone?: string; whatsapp_url?: string; login_url?: string; booking_url?: string; address?: string };
   social?: { items?: (ButtonData & { icon?: string })[] };
-  theme?: { mode?: 'light' | 'dark'; primary_color?: string; secondary_color?: string; background_color?: string; text_color?: string; font_family?: string; light_background_color?: string; light_text_color?: string; dark_background_color?: string; dark_text_color?: string };
+  theme?: { design?: 'classic' | 'cinematic'; mode?: 'light' | 'dark'; primary_color?: string; secondary_color?: string; background_color?: string; text_color?: string; font_family?: string; light_background_color?: string; light_text_color?: string; dark_background_color?: string; dark_text_color?: string };
   interface?: Record<string, string>;
 };
 export type FormField = { name: string; label: string; type: string; required: boolean; options?: string[] };

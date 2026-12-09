@@ -39,7 +39,7 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
     };
     const move = (event: PointerEvent) => {
       if (disabled() || !pointer.matches || event.pointerType === 'touch') return;
-      const target = (event.target as Element).closest<HTMLElement>('.button, .solution-card, .feature-card, .price-card, .managed-card, .digital-scene');
+      const target = (event.target as Element).closest<HTMLElement>('.button, .solution-card, .feature-card, .price-card, .managed-card, .digital-scene, .service-grid-card, .work-showcase-card, .hero-service-preview-card, .builder-node, .journey-canvas');
       if (target?.closest('[data-section-motion="none"]') || (target?.matches('.button') ? !options.magnetic : !options.hover)) { resetPointer(); return; }
       if (target !== active) { resetPointer(); active = target; bounds = target?.getBoundingClientRect() || null; }
       if (!active) return;
