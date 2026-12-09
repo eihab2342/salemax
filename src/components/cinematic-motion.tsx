@@ -82,11 +82,11 @@ export function CinematicMotion() {
         onEnter: batch => gsap.to(batch, { y: 0, rotateX: 0, autoAlpha: 1, duration: 1.3, stagger: 0.11, ease: 'expo.out', overwrite: true, clearProps: 'transform,opacity,visibility' }),
       });
 
-      /* 4 — Project imagery: clip-path window opens while the picture settles. */
+      /* 4 — Project imagery: clip-path window opens once as the picture enters (time-based, never per scroll frame). */
       gsap.utils.toArray<HTMLElement>(IMAGES).forEach(image => {
-        gsap.fromTo(image, { clipPath: 'inset(16% 14% 16% 14% round 34px)', scale: 1.22 }, {
-          clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, ease: 'none',
-          scrollTrigger: { trigger: image.parentElement || image, start: 'top 92%', end: 'center 55%', scrub: 0.6 },
+        gsap.fromTo(image, { clipPath: 'inset(14% 12% 14% 12% round 30px)', scale: 1.18 }, {
+          clipPath: 'inset(0% 0% 0% 0% round 0px)', scale: 1, duration: 1.4, ease: 'expo.out', clearProps: 'clipPath,transform',
+          scrollTrigger: { trigger: image.parentElement || image, start: 'top 85%', once: true },
         });
       });
 
@@ -102,9 +102,9 @@ export function CinematicMotion() {
         });
       });
 
-      /* 6 — Spotlight & story stages drift with scroll for parallax depth. */
-      gsap.utils.toArray<HTMLElement>('.cxh-halo, .cx-blob').forEach((node, i) => {
-        gsap.to(node, { yPercent: i % 2 ? 40 : -40, ease: 'none', scrollTrigger: { trigger: document.body, start: 'top top', end: 'bottom bottom', scrub: true } });
+      /* 6 — Heavy looping visuals only run while on screen. */
+      site.querySelectorAll<HTMLElement>('.wall-section, .story-section, .spot-section, .cxh').forEach(section => {
+        ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onToggle: self => { section.dataset.live = String(self.isActive); } });
       });
 
       /* 7 — Footer: oversized sign-off slides up. */
@@ -121,8 +121,8 @@ export function CinematicMotion() {
     /* 9 — Magnetic buttons + cursor follower (fine pointers only). */
     if (finePointer) {
       const cursor = document.createElement('div');
-      cursor.className = 'cx-cursor';
-      cursor.innerHTML = '<span class="cx-cursor-label"></span>';
+      cursor.className = 'cx-pointer';
+      cursor.innerHTML = '<span class="cx-pointer-label"></span>';
       site.appendChild(cursor);
       const label = cursor.firstElementChild as HTMLElement;
       const moveX = gsap.quickTo(cursor, 'x', { duration: 0.45, ease: 'power3' }), moveY = gsap.quickTo(cursor, 'y', { duration: 0.45, ease: 'power3' });

@@ -37,7 +37,7 @@
 
 /* ---------- Backdrop ---------- */
 .cx-backdrop{position:fixed;inset:0;z-index:0;pointer-events:none;overflow:hidden}
-.cx-blob{position:absolute;border-radius:50%;filter:blur(90px);opacity:var(--cx-blob-opacity);animation:cx-blob 26s ease-in-out infinite;will-change:translate,scale}
+.cx-blob{position:absolute;border-radius:50%;opacity:var(--cx-blob-opacity)}
 .cx-blob-1{width:46vw;height:46vw;top:-14vw;inset-inline-end:-10vw;background:radial-gradient(circle,var(--primary),transparent 68%)}
 .cx-blob-2{width:40vw;height:40vw;top:38vh;inset-inline-start:-16vw;background:radial-gradient(circle,var(--cx-deep),transparent 70%);animation-duration:32s;animation-delay:-9s}
 .cx-blob-3{width:30vw;height:30vw;bottom:-12vw;inset-inline-end:22vw;background:radial-gradient(circle,var(--cx-soft),transparent 70%);opacity:calc(var(--cx-blob-opacity)*.55);animation-duration:38s;animation-delay:-17s}
@@ -45,8 +45,8 @@
 .cx-cursor{position:absolute;width:560px;height:560px;left:0;top:0;translate:calc(var(--cx-x,50vw) - 50%) calc(var(--cx-y,30vh) - 50%);border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 16%,transparent),transparent 65%);opacity:0;transition:opacity .6s}
 .cx-backdrop[data-cursor=on] .cx-cursor{opacity:1}
 .cx-dust{position:absolute;inset:0}
-.cx-dust>i{position:absolute;bottom:-20px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:var(--cx-dust);box-shadow:0 0 10px var(--cx-dust);animation:cx-dust var(--d) linear var(--delay) infinite;opacity:0}
-.cx-grain{position:absolute;inset:-50%;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+.cx-dust>i{position:absolute;bottom:-20px;left:var(--l);width:var(--s);height:var(--s);border-radius:50%;background:var(--cx-dust);animation:cx-dust var(--d) linear var(--delay) infinite;opacity:0}
+.cx-grain{position:absolute;inset:0;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
 .website[data-design=cinematic][data-site-theme=light] .cx-grain{opacity:.035}
 @keyframes cx-blob{0%,100%{translate:0 0;scale:1}33%{translate:6vw 4vh;scale:1.12}66%{translate:-4vw 6vh;scale:.92}}
 @keyframes cx-dust{0%{opacity:0;transform:translate(0,0)}10%,85%{opacity:.85}100%{opacity:0;transform:translate(var(--drift),-110vh)}}
@@ -264,7 +264,6 @@
   .website[data-design=cinematic] .split-hero .button{min-height:50px;padding:12px 22px;font-size:14px}
   .website[data-design=cinematic] .hero-service-preview{animation:none;transform:none}
   .website[data-design=cinematic] .section-heading h2{font-size:clamp(28px,8vw,40px)}
-  .cx-blob{filter:blur(60px)}
   .cx-dust>i:nth-child(n+12){display:none}
   .cx-grid{background-size:56px 56px}
   .website[data-design=cinematic] .project-stack .project-stack-face{border-radius:26px}
@@ -336,11 +335,22 @@
 /* Magnetic buttons ride on `translate`, so hover `transform`s still compose. */
 .website[data-design=cinematic][data-gsap=on] :is(.button,.project-card-button,.service-grid-button){translate:var(--mag-x,0) var(--mag-y,0)}
 /* Cursor follower */
-.cx-cursor{position:fixed;left:0;top:0;z-index:90;width:0;height:0;pointer-events:none}
-.cx-cursor::before{content:'';position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;background:var(--primary);box-shadow:0 0 24px var(--primary);transition:transform .45s var(--cx-ease),opacity .3s,background .3s}
-.cx-cursor-label{position:absolute;display:grid;place-items:center;width:96px;height:96px;left:-48px;top:-48px;border-radius:50%;background:color-mix(in srgb,var(--primary) 88%,transparent);color:#fff;font-size:14px;font-weight:700;transform:scale(0);transition:transform .5s var(--cx-ease);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
-.cx-cursor[data-state=link]::before{transform:scale(3.4);opacity:.22}
-.cx-cursor[data-state=view]::before{transform:scale(0)}
-.cx-cursor[data-state=view] .cx-cursor-label{transform:scale(1)}
-.cx-cursor[data-state=hidden]{opacity:0}
-@media(hover:none),(pointer:coarse){.cx-cursor{display:none}}
+.cx-pointer{position:fixed;left:0;top:0;z-index:90;width:0;height:0;pointer-events:none}
+.cx-pointer::before{content:'';position:absolute;width:14px;height:14px;left:-7px;top:-7px;border-radius:50%;background:var(--primary);box-shadow:0 0 24px var(--primary);transition:transform .45s var(--cx-ease),opacity .3s,background .3s}
+.cx-pointer-label{position:absolute;display:grid;place-items:center;width:96px;height:96px;left:-48px;top:-48px;border-radius:50%;background:color-mix(in srgb,var(--primary) 88%,transparent);color:#fff;font-size:14px;font-weight:700;transform:scale(0);transition:transform .5s var(--cx-ease);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.cx-pointer[data-state=link]::before{transform:scale(3.4);opacity:.22}
+.cx-pointer[data-state=view]::before{transform:scale(0)}
+.cx-pointer[data-state=view] .cx-pointer-label{transform:scale(1)}
+.cx-pointer[data-state=hidden]{opacity:0}
+@media(hover:none),(pointer:coarse){.cx-pointer{display:none}}
+
+/* ── Scroll performance ─────────────────────────────────────────────────────────
+   backdrop-filter over a fixed animated backdrop forces a full re-blur every scroll frame:
+   big surfaces use a denser translucent fill instead; only small chips keep real blur. */
+.website[data-design=cinematic] :is(.service-grid-card,.work-showcase-card,.journey-canvas,.builder-workspace,.contact-form-wrap,.form-unavailable,.journey-steps button,.hero-service-preview,.cinematic-summary-item,.project-showcase-navigation-group,.cxh-chip,.cxh-eyebrow,.wall-eyebrow,.wall-actions .button-outline,.story-chip,.spot-stat,.button-outline){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+.website[data-design=cinematic] :is(.service-grid-card,.work-showcase-card,.journey-canvas,.builder-workspace,.contact-form-wrap,.form-unavailable){background:color-mix(in srgb,var(--page-background) 82%,var(--ink) 5%)}
+.website[data-design=cinematic] .cxh-halo{filter:none;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--primary) 32%,transparent),transparent 62%)}
+/* Wall screens already travel: no per-frame object-position repaints inside them. */
+.wall .device[data-scroll=true] .device-screen>img{animation:none}
+/* Off-screen sections stop their loops entirely. */
+:is(.wall-section,.story-section,.spot-section,.cxh)[data-live=false] :is(.wall-track,.device-screen>img,.story-glow,.cxh-side,.cxh-chip,.cx-marquee-track){animation-play-state:paused!important}

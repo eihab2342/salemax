@@ -9,7 +9,8 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
   const marker = useRef<HTMLDivElement>(null);
   const configuration = JSON.stringify(motionOptions(settings));
   useEffect(() => {
-    const site = marker.current?.closest<HTMLElement>('.website');
+    const bar = marker.current;
+    const site = bar?.closest<HTMLElement>('.website');
     if (!site) return;
     const options = JSON.parse(configuration) as ReturnType<typeof motionOptions>;
     const motion = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -49,7 +50,8 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
     const draw = () => {
       frame = 0;
       const distance = document.documentElement.scrollHeight - window.innerHeight;
-      site.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
+      // Scoped to the bar itself: a custom property on .website would restyle the whole page every scroll frame.
+      bar?.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
       site.dataset.scrolled = String(window.scrollY > 20);
       const hero = site.querySelector<HTMLElement>('.hero');
       if (hero && !disabled() && options.parallax && pointer.matches && hero.dataset.sectionMotion !== 'none') {
@@ -122,7 +124,7 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
       delete site.dataset.scrolled;
       delete site.dataset.motion;
       site.querySelectorAll<HTMLElement>('.motion-reveal').forEach(node => { node.classList.remove('motion-reveal', 'in-view'); node.style.removeProperty('--reveal-delay'); });
-      site.style.removeProperty('--reading-progress');
+      bar?.style.removeProperty('--reading-progress');
       site.style.removeProperty('--hero-scroll');
     };
   }, [configuration]);
