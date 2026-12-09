@@ -96,7 +96,10 @@ export function CinematicMotion() {
         if (!stage || !copy) return;
         media.add('(min-width: 768px)', () => {
           const flight = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=70%', scrub: 0.3, pin: true, anticipatePin: 1 } });
-          flight.to(stage, { '--wall-x': '0deg', '--wall-z': '0deg', '--wall-s': 1.45, ease: 'power2.inOut' }, 0)
+          // Explicit start values: an unset custom property would otherwise tween from 0 (a collapsed wall).
+          const tilt = getComputedStyle(stage);
+          flight.fromTo(stage, { '--wall-x': tilt.getPropertyValue('--wall-x').trim() || '24deg', '--wall-z': tilt.getPropertyValue('--wall-z').trim() || '-14deg', '--wall-s': 1 },
+            { '--wall-x': '0deg', '--wall-z': '0deg', '--wall-s': 1.45, ease: 'power2.inOut', immediateRender: false }, 0)
             .to(copy, { scale: 1.6, autoAlpha: 0, filter: 'blur(14px)', ease: 'power2.in' }, 0)
             .to(veil, { autoAlpha: 0.25, ease: 'none' }, 0);
         });

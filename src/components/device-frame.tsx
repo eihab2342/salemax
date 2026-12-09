@@ -14,7 +14,7 @@ export const deviceKind = (value?: string | null): DeviceKind => value === 'brow
 export function DeviceFrame({ kind, src, alt = '', domain, scroll = false, eager = false, className = '', style }: { kind: DeviceKind; src?: string; alt?: string; domain?: string | null; scroll?: boolean; eager?: boolean; className?: string; style?: CSSProperties }) {
   const screen = !src ? <span className="device-empty" aria-hidden="true" />
     : isVideo(src) ? <video src={src} autoPlay muted loop playsInline preload="metadata" aria-label={alt || undefined} />
-      : <img src={src} alt={alt} loading={eager ? 'eager' : 'lazy'} decoding="async" draggable={false} />;
+      : <img src={src} alt={alt} loading={eager ? "eager" : "lazy"} decoding="async" draggable={false} />;
   return <div className={`device device-${kind} ${className}`} data-scroll={scroll && !!src && !isVideo(src)} style={style}>
     {kind === 'browser' && <div className="device-bar" aria-hidden="true"><i /><i /><i /><span dir="ltr">{domain || ''}</span></div>}
     {kind === 'phone' && <span className="device-island" aria-hidden="true" />}
