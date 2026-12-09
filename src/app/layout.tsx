@@ -17,6 +17,11 @@ import '@fontsource/tajawal/700.css';
 import '@fontsource/inter/400.css';
 import '@fontsource/inter/500.css';
 import '@fontsource/inter/600.css';
+import '@fontsource/alexandria/400.css';
+import '@fontsource/alexandria/500.css';
+import '@fontsource/alexandria/600.css';
+import '@fontsource/alexandria/700.css';
+import '@fontsource/alexandria/800.css';
 import './globals.css';
 import '../styles/editorial.css';
 import '../styles/site-appearance.css';
@@ -45,6 +50,7 @@ import '../styles/project-journey.css';
 import '../styles/project-builder.css';
 import '../styles/project-inquiry.css';
 import '../styles/scrollbars.css';
+import '../styles/cinematic.css';
 
 export const metadata: Metadata = { applicationName: 'Salemax', formatDetection: { telephone: false } };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

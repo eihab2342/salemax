@@ -40,3 +40,7 @@
 .website[data-site-theme=dark] .gallery-grid figcaption{color:var(--ink)}
 .website[data-site-theme=dark] .form-unavailable{background:var(--surface);border-color:var(--line);color:var(--muted)}
 .website[data-site-theme=dark] .text-section .prose-body{color:var(--soft-ink)}
+/* Optional logo for dark backgrounds, set from the dashboard (brand.logo_dark). */
+.brand-logo.brand-logo-dark{display:none}
+.website[data-site-theme=dark] .brand-logo.brand-logo-light{display:none}
+.website[data-site-theme=dark] .brand-logo.brand-logo-dark{display:block}

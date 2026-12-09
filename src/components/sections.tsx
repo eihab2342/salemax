@@ -66,6 +66,8 @@ export function SectionRenderer({ section, index, site }: { section: Section; in
     </section>;
   }
   if (section.type === 'hero') {
+    const cinematic = site.settings.theme?.design === 'cinematic';
+    const marquee = [...(content.preview_tabs || []).map(tab => tab.label), ...(content.notes || []).map(note => note.text)].filter((text): text is string => !!text?.trim());
     if (settings.variant !== 'spotlight') return <section {...props} className="hero split-hero">
       <div className="container split-hero-layout">
         <div className="split-hero-copy">
@@ -80,10 +82,12 @@ export function SectionRenderer({ section, index, site }: { section: Section; in
           {!!content.notes?.length && <ul className="split-hero-notes">{content.notes.map((note, i) => <li key={i}><Icon name="check" size={15} />{note.text}</li>)}</ul>}
         </div>
         <div className={`split-hero-media ${mediaUrl(content.image) ? 'has-image' : ''}`}>
+          {cinematic && <span className="cx-orbit" aria-hidden="true"><i /><i /><i /></span>}
           {mediaUrl(content.image) ? <Picture src={content.image} alt={content.image_alt || content.title} className="split-hero-image" priority /> : content.preview_tabs?.some(item => item.description) ? <HeroServicePreview content={content} context={context} brand={site.settings.brand?.name} /> : <div className="split-hero-fallback" aria-hidden="true"><span>{site.settings.brand?.name}</span><i /><i /></div>}
           <Media url={content.video_url} title={content.title} />
         </div>
       </div>
+      {cinematic && marquee.length > 0 && <div className="cx-marquee" aria-hidden="true"><div className="cx-marquee-track">{[0, 1].map(copy => <div className="cx-marquee-group" key={copy}>{marquee.map((text, i) => <span key={i}>{text}<i>✦</i></span>)}</div>)}</div></div>}
     </section>;
     if (settings.variant === 'spotlight') {
       const metrics = content.preview_metrics?.filter(metric => metric.label || metric.value) || [];

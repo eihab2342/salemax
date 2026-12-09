@@ -35,6 +35,12 @@ function MenuPanel({ item, context }: { item: NavItem; context: SiteContext }) {
   </div>;
 }
 
+function BrandLogo({ brand }: { brand: Settings['brand'] }) {
+  const dark = brand?.logo_dark && safeUrl(brand.logo_dark);
+  if (!brand?.logo || !safeUrl(brand.logo)) return <><BrandMark /><span>{brand?.name}</span></>;
+  return <><img src={brand.logo} alt={brand.name || ''} className={`brand-logo ${dark ? 'brand-logo-light' : ''}`} />{dark && <img src={dark} alt={brand.name || ''} className="brand-logo brand-logo-dark" />}</>;
+}
+
 export function Header({ settings, context }: { settings: Settings; context: SiteContext }) {
   const [open, setOpen] = useState(false);
   const items = (settings.navigation?.items || []).filter(item => !item.hidden);
@@ -52,7 +58,7 @@ export function Header({ settings, context }: { settings: Settings; context: Sit
   }, []);
   return <header className="site-header compact-header" onClick={event => { if ((event.target as Element).closest('a')) { setOpen(false); event.currentTarget.querySelectorAll<HTMLDetailsElement>('details[open]').forEach(node => { node.open = false; }); } }}><div className="container header-inner">
     <Link className="brand" href={siteHref('/', context) || '/'} onClick={() => setOpen(false)}>
-      {settings.brand?.logo && safeUrl(settings.brand.logo) ? <img src={settings.brand.logo} alt={settings.brand.name || ''} className="brand-logo" /> : <><BrandMark /><span>{settings.brand?.name}</span></>}
+      <BrandLogo brand={settings.brand} />
     </Link>
     <nav className="desktop-nav" aria-label={labels.menu_label}>
       {items.map((item, index) => item.children?.some(child => !child.hidden) || item.groups?.some(group => !group.hidden) ? <details className="nav-dropdown" name="site-navigation" key={index}>
@@ -100,7 +106,7 @@ export function Footer({ settings, context }: { settings: Settings; context: Sit
   return <footer className={`site-footer footer-${settings.footer?.layout || 'classic'}`}><div className="container">
     {settings.footer?.title && <h2 className="footer-directory-title">{settings.footer.title}</h2>}
     <div className="footer-main"><div className="footer-brand-block">
-      <Link className="brand" href={siteHref('/', context) || '/'}>{settings.brand?.logo && safeUrl(settings.brand.logo) ? <img src={settings.brand.logo} alt={settings.brand.name || ''} className="brand-logo" /> : <><BrandMark /><span>{settings.brand?.name}</span></>}</Link>
+      <Link className="brand" href={siteHref('/', context) || '/'}><BrandLogo brand={settings.brand} /></Link>
       {settings.footer?.description && <p>{settings.footer.description}</p>}
       {settings.brand?.tagline && <span className="footer-tagline"><i />{settings.brand.tagline}</span>}
     </div>
