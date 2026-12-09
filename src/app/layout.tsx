@@ -50,6 +50,7 @@ import '../styles/project-journey.css';
 import '../styles/project-builder.css';
 import '../styles/project-inquiry.css';
 import '../styles/scrollbars.css';
+import '../styles/showcase-sections.css';
 import '../styles/cinematic.css';
 
 export const metadata: Metadata = { applicationName: 'Salemax', formatDetection: { telephone: false } };
