@@ -328,10 +328,6 @@
 @media(prefers-reduced-motion:reduce){.cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage,.cxh-side,.cxh-chip){animation:none!important}}
 
 /* ── GSAP motion engine (components/cinematic-motion.tsx) ───────────────────────── */
-html.lenis,html.lenis body{height:auto}
-.lenis.lenis-smooth{scroll-behavior:auto!important}
-.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}
-.lenis.lenis-stopped{overflow:hidden}
 /* GSAP owns the choreography: switch off the CSS reveal keyframes so the two never fight. */
 .website[data-design=cinematic][data-gsap=on] .motion-reveal{animation:none!important;opacity:1;transform:none}
 .website[data-design=cinematic][data-gsap=on] .cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage){animation:none}

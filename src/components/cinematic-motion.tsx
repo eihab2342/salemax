@@ -4,7 +4,6 @@ import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText } from 'gsap/SplitText';
-import Lenis from 'lenis';
 
 const HEADINGS = '.section-heading h2, .wall-copy h2, .spot-copy h2, .story-copy h2';
 const CARDS = '.service-grid-card, .work-showcase-card, .solution-card, .managed-card, .resource-card, .journey-steps li, .story-step';
@@ -24,7 +23,7 @@ function breakLines(element: Element) {
 }
 
 /**
- * Cinematic motion engine: Lenis smooth scrolling + GSAP ScrollTrigger / SplitText choreography.
+ * Cinematic motion engine: GSAP ScrollTrigger / SplitText choreography on native scrolling.
  * Pure progressive enhancement — every animation starts from the visible state if JS never runs.
  */
 export function CinematicMotion() {
@@ -35,11 +34,6 @@ export function CinematicMotion() {
     site.dataset.gsap = 'on';
 
     const finePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
-    const lenis = new Lenis({ lerp: 0.085, wheelMultiplier: 0.95, anchors: { offset: -110 }, autoRaf: false });
-    lenis.on('scroll', ScrollTrigger.update);
-    const tick = (time: number) => lenis.raf(time * 1000);
-    gsap.ticker.add(tick);
-    gsap.ticker.lagSmoothing(0);
 
     const splits: SplitText[] = [];
     const cleanups: Array<() => void> = [];
@@ -101,7 +95,7 @@ export function CinematicMotion() {
         const stage = section.querySelector('.wall-stage'), copy = section.querySelector('.wall-copy'), veil = section.querySelector('.wall-veil');
         if (!stage || !copy) return;
         media.add('(min-width: 768px)', () => {
-          const flight = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=110%', scrub: 1, pin: true, anticipatePin: 1 } });
+          const flight = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=70%', scrub: 0.3, pin: true, anticipatePin: 1 } });
           flight.to(stage, { '--wall-x': '0deg', '--wall-z': '0deg', '--wall-s': 1.45, ease: 'power2.inOut' }, 0)
             .to(copy, { scale: 1.6, autoAlpha: 0, filter: 'blur(14px)', ease: 'power2.in' }, 0)
             .to(veil, { autoAlpha: 0.25, ease: 'none' }, 0);
@@ -169,7 +163,6 @@ export function CinematicMotion() {
       resize?.disconnect(); clearTimeout(settle);
       cleanups.forEach(fn => fn());
       media.revert(); ctx.revert(); splits.forEach(split => split.revert());
-      gsap.ticker.remove(tick); lenis.destroy();
       delete site.dataset.gsap;
     };
   }, []);
