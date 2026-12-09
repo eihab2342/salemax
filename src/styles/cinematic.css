@@ -354,3 +354,8 @@
 .wall .device[data-scroll=true] .device-screen>img{animation:none}
 /* Off-screen sections stop their loops entirely. */
 :is(.wall-section,.story-section,.spot-section,.cxh)[data-live=false] :is(.wall-track,.device-screen>img,.story-glow,.cxh-side,.cxh-chip,.cx-marquee-track){animation-play-state:paused!important}
+/* Rotating hero word: `[a|b|c]` in the CMS title */
+.cxh-rotator{display:inline-block;position:relative;vertical-align:bottom;overflow:clip;overflow-clip-margin:.25em;padding-inline:.04em}
+.cxh-rotator-word{display:inline-block;animation:cxh-word 2.6s var(--cx-ease) both}
+@keyframes cxh-word{0%{opacity:0;transform:translateY(.7em) rotateX(-70deg);filter:blur(8px)}14%,84%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-.6em) rotateX(60deg);filter:blur(8px)}}
+@media(prefers-reduced-motion:reduce){.cxh-rotator-word{animation:none}}

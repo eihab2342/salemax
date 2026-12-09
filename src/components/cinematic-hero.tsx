@@ -1,10 +1,27 @@
 'use client';
 
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import type { Content, SiteContext } from '@/lib/types';
 import { AccentTitle, Buttons } from './ui';
 import { Icon } from './icon';
 import { DeviceFrame, deviceKind, mediaSource } from './device-frame';
+
+/**
+ * A title written as `نبني [متاجر|تطبيقات|منصات] بتبيع.` cycles the bracketed words in place.
+ * Without brackets it renders exactly like AccentTitle.
+ */
+function HeroTitle({ text, accent }: { text?: string | null; accent?: string | null }) {
+  const match = text?.match(/^([\s\S]*?)\[([^\]]+\|[^\]]+)\]([\s\S]*)$/);
+  const words = match ? match[2].split('|').map(word => word.trim()).filter(Boolean) : [];
+  const [index, setIndex] = useState(0);
+  useEffect(() => {
+    if (words.length < 2 || window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+    const timer = window.setInterval(() => setIndex(current => (current + 1) % words.length), 2600);
+    return () => window.clearInterval(timer);
+  }, [words.length]);
+  if (!match || words.length < 2) return <AccentTitle text={text} accent={accent} />;
+  return <>{match[1]}<span className="cxh-rotator" aria-live="off"><span className="visually-hidden">{words.join('، ')}</span><span className="cxh-rotator-word accent-text" key={index} aria-hidden="true">{words[index]}</span></span>{match[3]}</>;
+}
 
 /** Centred headline above a 3D composition of real screens that rises, straightens and follows the pointer. */
 export function CinematicHeroStage({ content, context, marquee }: { content: Content; context: SiteContext; marquee: string[] }) {
@@ -39,7 +56,7 @@ export function CinematicHeroStage({ content, context, marquee }: { content: Con
   return <>
     <div className="container cxh-copy">
       {content.eyebrow && <span className="cxh-eyebrow">{content.eyebrow}</span>}
-      <h1><AccentTitle text={content.title} accent={content.title_accent} /></h1>
+      <h1 data-rotating={/\[[^\]]+\|[^\]]+\]/.test(content.title || '') || undefined}><HeroTitle text={content.title} accent={content.title_accent} /></h1>
       {content.description && <p className="cxh-description">{content.description}</p>}
       <Buttons buttons={content.buttons} context={context} className="cxh-actions" />
       {!!content.notes?.length && <ul className="cxh-notes">{content.notes.map((note, i) => <li key={i}><Icon name="check" size={15} />{note.text}</li>)}</ul>}

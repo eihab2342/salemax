@@ -45,7 +45,8 @@ export function CinematicMotion() {
       if (hero) {
         const title = hero.querySelector('h1');
         const intro = gsap.timeline({ defaults: { ease: 'expo.out' }, delay: 0.1 });
-        if (title) {
+        if (title?.hasAttribute('data-rotating')) intro.from(title, { y: 50, autoAlpha: 0, duration: 1.4 }, 0);
+        else if (title) {
           breakLines(title);
           const split = SplitText.create(title, { type: 'lines', mask: 'lines', linesClass: 'cx-line' });
           splits.push(split);
