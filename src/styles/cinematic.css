@@ -279,3 +279,50 @@
 /* The classic dark mode paints stacked cards light; cinematic keeps them in the site palette. */
 .website[data-design=cinematic][data-site-theme=dark] .stack-card{--ink:inherit;--line:var(--cx-border);--muted:color-mix(in srgb,currentColor 62%,transparent);color:inherit;color-scheme:dark}
 .website[data-design=cinematic][data-site-theme=dark] .project-stack .stack-card{--ink:var(--cx-ink,#f6eef0);color:var(--cx-ink,#f6eef0)}
+
+/* ---------- Cinematic hero with 3D screens (hero.screens) ---------- */
+.cxh{position:relative;padding:clamp(108px,12.5svh,150px) 0 0!important;overflow:hidden;text-align:center}
+.cxh-copy{position:relative;z-index:2;max-width:1180px;display:flex;flex-direction:column;align-items:center}
+.cxh-eyebrow{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid var(--cx-border);border-radius:999px;background:var(--cx-glass);backdrop-filter:blur(12px);font-size:13px;font-weight:500;color:var(--ink);margin-bottom:20px;animation:cxh-in .9s var(--cx-ease) both}
+.cxh-eyebrow::before{content:'';width:7px;height:7px;border-radius:50%;background:var(--primary);animation:cx-ping 2.2s infinite}
+.cxh h1{font-size:clamp(40px,5.3vw,92px);font-weight:800;line-height:1.12;letter-spacing:-.045em;white-space:pre-line;color:var(--ink);margin:0;animation:cxh-in 1s var(--cx-ease) .08s both}
+.website[dir=rtl] .cxh h1{line-height:1.32;letter-spacing:-.015em}
+.cxh h1 .accent-text{display:inline-block;padding-bottom:.06em}
+.cxh-description{max-width:660px;margin:22px auto 0;font-size:clamp(15px,1.15vw,18px);line-height:1.95;color:var(--muted);animation:cxh-in 1s var(--cx-ease) .16s both}
+.cxh-actions{justify-content:center;gap:14px;margin-top:28px;animation:cxh-in 1s var(--cx-ease) .24s both}
+.cxh-actions .button{min-height:56px;padding:14px 30px;font-size:15px}
+.cxh-notes{list-style:none;display:flex;flex-wrap:wrap;justify-content:center;gap:8px 22px;margin:20px 0 0;padding:0;font-size:12px;color:var(--muted);animation:cxh-in 1s var(--cx-ease) .3s both}
+.cxh-notes li{display:flex;align-items:center;gap:6px}.cxh-notes svg{color:var(--primary)}
+@keyframes cxh-in{from{opacity:0;transform:translateY(26px);filter:blur(8px)}}
+
+.cxh-stage{--p:0;--mx:0;--my:0;position:relative;width:min(1000px,74vw);margin:clamp(36px,5svh,70px) auto 0;perspective:1800px;animation:cxh-rise 1.4s var(--cx-ease) .3s both}
+@keyframes cxh-rise{from{opacity:0;transform:translateY(140px)}}
+.cxh-halo{position:absolute;inset:-12% -8% auto;height:90%;border-radius:50%;background:radial-gradient(ellipse at 50% 40%,color-mix(in srgb,var(--primary) 45%,transparent),transparent 65%);filter:blur(50px);opacity:.75}
+.cxh-rig{position:relative;transform-style:preserve-3d;transform-origin:50% 100%;transform:rotateX(calc((1 - var(--p))*18deg + var(--my)*-2.5deg)) rotateY(calc(var(--mx)*3.5deg)) translateY(calc(var(--p)*-30px)) scale(calc(.96 + var(--p)*.04));transition:transform .25s linear}
+.cxh-main.device{width:100%;box-shadow:0 0 0 1px #ffffff1a inset,0 -20px 80px -30px color-mix(in srgb,var(--primary) 60%,transparent),0 60px 120px -40px #000}
+.cxh-side.device{position:absolute;bottom:-8%;width:clamp(120px,19%,210px);box-shadow:0 0 0 1px #ffffff1a inset,0 40px 80px -25px #000,0 0 60px -20px var(--primary)}
+.cxh-side-0{inset-inline-start:-9%;transform:translateZ(80px) translateY(calc((1 - var(--p))*40px)) rotate(-7deg);animation:cxh-bob 7s ease-in-out infinite}
+.cxh-side-1{inset-inline-end:-9%;transform:translateZ(110px) translateY(calc((1 - var(--p))*60px)) rotate(6deg);animation:cxh-bob 8s ease-in-out -3s infinite}
+.cxh-side.device-browser{width:clamp(220px,34%,380px)}
+@keyframes cxh-bob{50%{translate:0 -16px}}
+.cxh-chip{position:absolute;z-index:3;display:inline-flex;align-items:center;gap:10px;padding:10px 16px 10px 10px;border-radius:999px;border:1px solid var(--cx-border);background:color-mix(in srgb,var(--page-background) 70%,transparent);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);font-size:14px;font-weight:600;color:var(--ink);white-space:nowrap;box-shadow:0 20px 40px -18px #000;transform:translateZ(140px);animation:cxh-bob 6s ease-in-out infinite}
+.website[dir=rtl] .cxh-chip{padding:10px 10px 10px 16px}
+.cxh-chip-icon{display:grid;place-items:center;width:32px;height:32px;border-radius:50%;background:linear-gradient(135deg,var(--primary),var(--cx-deep));color:#fff;box-shadow:0 6px 16px -4px var(--primary)}
+.cxh-chip-0{top:12%;inset-inline-end:-13%;animation-delay:-1s}
+.cxh-chip-1{top:44%;inset-inline-start:-15%;animation-delay:-3s}
+.cxh-chip-2{top:-5%;inset-inline-start:8%;animation-delay:-2s}
+.cxh-chip-3{top:62%;inset-inline-end:-14%;animation-delay:-4s}
+.cxh-marquee{margin-top:clamp(70px,9vw,120px)}
+@media(max-width:1100px){.cxh-stage{width:86vw}.cxh-chip{font-size:12px}.cxh-chip-0,.cxh-chip-3{inset-inline-end:-4%}.cxh-chip-1{inset-inline-start:-4%}}
+@media(max-width:767px){
+  .cxh{padding-top:110px!important}
+  .cxh h1{font-size:clamp(34px,9.6vw,50px)}
+  .cxh-actions .button{min-height:50px;padding:12px 22px;font-size:14px}
+  .cxh-stage{width:92vw;margin-top:44px}
+  .cxh-side.device{width:27%;bottom:-12%}
+  .cxh-side-0{inset-inline-start:-3%}.cxh-side-1{inset-inline-end:-3%}
+  .cxh-chip{font-size:11px;padding:6px 12px 6px 6px}.cxh-chip-icon{width:24px;height:24px}.cxh-chip-icon svg{width:13px}
+  .cxh-chip-2,.cxh-chip-3{display:none}
+  .cxh-chip-0{top:-9%;inset-inline-end:2%}.cxh-chip-1{top:auto;bottom:-18%;inset-inline-start:30%}
+}
+@media(prefers-reduced-motion:reduce){.cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage,.cxh-side,.cxh-chip){animation:none!important}}

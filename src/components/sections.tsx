@@ -18,6 +18,7 @@ import { ProjectBuilder } from './project-builder';
 import { ShowcaseWall } from './showcase-wall';
 import { DeviceStory } from './device-story';
 import { CaseSpotlight } from './case-spotlight';
+import { CinematicHeroStage } from './cinematic-hero';
 
 function mediaUrl(value?: string | null) {
   const safe = safeUrl(value); return safe && /^(https?:\/\/|\/)/i.test(safe) ? safe : undefined;
@@ -77,6 +78,7 @@ export function SectionRenderer({ section, index, site }: { section: Section; in
   if (section.type === 'hero') {
     const cinematic = site.settings.theme?.design === 'cinematic';
     const marquee = [...(content.preview_tabs || []).map(tab => tab.label), ...(content.notes || []).map(note => note.text)].filter((text): text is string => !!text?.trim());
+    if (cinematic && content.screens?.some(screen => mediaUrl(screen.image))) return <section {...props} className="hero cxh"><CinematicHeroStage content={content} context={context} marquee={marquee} /></section>;
     if (settings.variant !== 'spotlight') return <section {...props} className="hero split-hero">
       <div className="container split-hero-layout">
         <div className="split-hero-copy">
