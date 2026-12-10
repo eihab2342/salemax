@@ -7,7 +7,7 @@ import { siteHref, safeUrl } from '@/lib/links';
 import type { Settings, SiteContext, NavItem } from '@/lib/types';
 import { BrandMark, ButtonLink } from './ui';
 import { Icon } from './icon';
-import { VisitorThemeToggle } from './visitor-theme';
+import { HeaderThemeToggle, VisitorThemeToggle } from './visitor-theme';
 
 function RichLink({ item, context }: { item: NavItem; context: SiteContext }) {
   const href = siteHref(item.url, context);
@@ -67,6 +67,7 @@ export function Header({ settings, context }: { settings: Settings; context: Sit
       </details> : <RichLink item={item} context={context} key={index} />)}
     </nav>
     <div className="header-actions">
+      <HeaderThemeToggle settings={settings} preview={context.preview} />
       <Link href={languageHref} className="site-language-toggle" lang={language} hrefLang={language} aria-label={language === 'en' ? 'Switch to English' : 'التبديل إلى العربية'}><span>{language === 'en' ? 'EN' : 'عربي'}</span></Link>
       {settings.utilities?.show_call && settings.contact?.phone && <a className="utility-call" href={`tel:${settings.contact.phone.replace(/[^+\d]/g, '')}`}><Icon name="phone" size={18} />{settings.utilities.call_label || settings.contact.phone}</a>}
       {settings.utilities?.show_login !== false && settings.contact?.login_url && <Link href={safeUrl(settings.contact.login_url) || '#'} className="login-link"><Icon name="external" size={15} />{settings.utilities?.login_label || settings.brand?.name}</Link>}

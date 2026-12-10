@@ -359,3 +359,4 @@
 .cxh-rotator-word{display:inline-block;animation:cxh-word 2.6s var(--cx-ease) both}
 @keyframes cxh-word{0%{opacity:0;transform:translateY(.7em) rotateX(-70deg);filter:blur(8px)}14%,84%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-.6em) rotateX(60deg);filter:blur(8px)}}
 @media(prefers-reduced-motion:reduce){.cxh-rotator-word{animation:none}}
+.website[data-design=cinematic] .header-theme-toggle{border-color:var(--cx-border)}
