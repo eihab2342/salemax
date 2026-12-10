@@ -1,10 +1,11 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import type { Content, SiteContext } from '@/lib/types';
+import type { CSSProperties } from 'react';
+import type { Content, Item, SiteContext } from '@/lib/types';
 import { AccentTitle, Buttons } from './ui';
 import { Icon } from './icon';
-import { DeviceFrame, deviceKind, mediaSource } from './device-frame';
+import { isVideo, mediaSource } from './device-frame';
 
 /**
  * A title written as `نبني [متاجر|تطبيقات|منصات] بتبيع.` cycles the bracketed words in place.
@@ -23,8 +24,8 @@ function HeroTitle({ text, accent }: { text?: string | null; accent?: string | n
   return <>{match[1]}<span className="cxh-rotator" aria-live="off"><span className="visually-hidden">{words.join('، ')}</span><span className="cxh-rotator-word accent-text" key={index} aria-hidden="true">{words[index]}</span></span>{match[3]}</>;
 }
 
-/** Centred headline above a 3D composition of real screens that rises, straightens and follows the pointer. */
-export function CinematicHeroStage({ content, context, marquee }: { content: Content; context: SiteContext; marquee: string[] }) {
+/** Headline orbited by a 3D ring of real project screens; the ring tilts with the pointer and steepens on scroll. */
+export function CinematicHeroStage({ content, context, marquee, pool = [] }: { content: Content; context: SiteContext; marquee: string[]; pool?: Item[] }) {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = stage.current;
@@ -50,24 +51,28 @@ export function CinematicHeroStage({ content, context, marquee }: { content: Con
     window.addEventListener('pointermove', move, { passive: true });
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', request); window.removeEventListener('resize', request); window.removeEventListener('pointermove', move); };
   }, []);
-  const screens = (content.screens || []).filter(item => mediaSource(item.image)).slice(0, 3);
-  const [main, ...sides] = screens;
-  const chips = (content.preview_tabs || []).filter(tab => tab.label).slice(0, 4);
+  // The orbit is fed by the hero screens plus every screen on the page's showcase wall.
+  const sources = [...(content.screens || []), ...pool].map(item => mediaSource(item.image)).filter((src): src is string => !!src);
+  const unique = [...new Set(sources)];
+  const ring = unique.length ? Array.from({ length: Math.max(10, Math.min(14, unique.length)) }, (_, i) => unique[i % unique.length]) : [];
   return <>
+    {ring.length > 0 && <div className="cxo-scene" ref={stage} aria-hidden="true">
+      <div className="cxo-tilt">
+        <div className="cxo-ring" style={{ '--n': ring.length } as CSSProperties}>
+          {ring.map((src, i) => <figure className="cxo-card" key={i} style={{ '--i': i } as CSSProperties}>
+            {isVideo(src) ? <video src={src} autoPlay muted loop playsInline preload="metadata" /> : <img src={src} alt="" loading={i < 6 ? 'eager' : 'lazy'} decoding="async" draggable={false} />}
+            <span className="cxo-card-back">{isVideo(src) ? null : <img src={src} alt="" loading="lazy" decoding="async" draggable={false} />}</span>
+          </figure>)}
+        </div>
+      </div>
+    </div>}
+    <span className="cxo-veil" aria-hidden="true" />
     <div className="container cxh-copy">
       {content.eyebrow && <span className="cxh-eyebrow">{content.eyebrow}</span>}
       <h1 data-rotating={/\[[^\]]+\|[^\]]+\]/.test(content.title || '') || undefined}><HeroTitle text={content.title} accent={content.title_accent} /></h1>
       {content.description && <p className="cxh-description">{content.description}</p>}
       <Buttons buttons={content.buttons} context={context} className="cxh-actions" />
       {!!content.notes?.length && <ul className="cxh-notes">{content.notes.map((note, i) => <li key={i}><Icon name="check" size={15} />{note.text}</li>)}</ul>}
-    </div>
-    <div className="cxh-stage" ref={stage} aria-hidden="true">
-      <span className="cxh-halo" />
-      <div className="cxh-rig">
-        {main && <DeviceFrame kind={deviceKind(main.frame || 'browser')} src={mediaSource(main.image)} domain={main.domain} scroll={!!main.scroll_screen} className="cxh-main" eager />}
-        {sides.map((item, i) => <DeviceFrame key={i} kind={deviceKind(item.frame)} src={mediaSource(item.image)} domain={item.domain} scroll={!!item.scroll_screen} className={`cxh-side cxh-side-${i}`} eager />)}
-        {chips.map((chip, i) => <span className={`cxh-chip cxh-chip-${i}`} key={i}><span className="cxh-chip-icon"><Icon name={chip.icon || 'code'} size={18} /></span>{chip.label}</span>)}
-      </div>
     </div>
     {marquee.length > 0 && <div className="cx-marquee cxh-marquee" aria-hidden="true"><div className="cx-marquee-track">{[0, 1].map(copy => <div className="cx-marquee-group" key={copy}>{marquee.map((text, i) => <span key={i}>{text}<i>✦</i></span>)}</div>)}</div></div>}
   </>;

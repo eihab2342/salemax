@@ -53,8 +53,7 @@ export function CinematicMotion() {
           intro.from(split.lines, { yPercent: 115, rotate: 2.5, duration: 1.5, stagger: 0.14 }, 0);
         }
         intro.from(hero.querySelectorAll('.cxh-eyebrow, .cxh-description, .cxh-actions, .cxh-notes'), { y: 34, autoAlpha: 0, duration: 1.2, stagger: 0.09 }, 0.25)
-          .from(hero.querySelector('.cxh-stage'), { y: 220, rotateX: 28, autoAlpha: 0, transformPerspective: 1600, duration: 1.9 }, 0.35)
-          .from(hero.querySelectorAll('.cxh-chip'), { autoAlpha: 0, duration: 0.9, stagger: 0.14, ease: 'power2.out' }, 1.2);
+          .from(hero.querySelector('.cxo-scene'), { scale: 0.55, autoAlpha: 0, duration: 2.2, ease: 'expo.out' }, 0.2);
         gsap.to(hero.querySelector('.cxh-copy'), { yPercent: -28, autoAlpha: 0.15, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 30%', scrub: true } });
         const marquee = hero.querySelector('.cx-marquee');
         if (marquee) gsap.fromTo(marquee, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: marquee, start: 'top bottom', end: 'bottom top', scrub: true } });

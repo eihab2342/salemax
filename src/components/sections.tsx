@@ -78,7 +78,7 @@ export function SectionRenderer({ section, index, site }: { section: Section; in
   if (section.type === 'hero') {
     const cinematic = site.settings.theme?.design === 'cinematic';
     const marquee = [...(content.preview_tabs || []).map(tab => tab.label), ...(content.notes || []).map(note => note.text)].filter((text): text is string => !!text?.trim());
-    if (cinematic && content.screens?.some(screen => mediaUrl(screen.image))) return <section {...props} className="hero cxh"><CinematicHeroStage content={content} context={context} marquee={marquee} /></section>;
+    if (cinematic && content.screens?.some(screen => mediaUrl(screen.image))) return <section {...props} className="hero cxh cxo"><CinematicHeroStage content={content} context={context} marquee={marquee} pool={site.page.sections.filter(other => other.type === 'showcase_wall').flatMap(other => other.content?.items || [])} /></section>;
     if (settings.variant !== 'spotlight') return <section {...props} className="hero split-hero">
       <div className="container split-hero-layout">
         <div className="split-hero-copy">
