@@ -322,7 +322,7 @@
   .cxh-side-0{inset-inline-start:-3%}.cxh-side-1{inset-inline-end:-3%}
   .cxh-chip{font-size:11px;padding:6px 12px 6px 6px}.cxh-chip-icon{width:24px;height:24px}.cxh-chip-icon svg{width:13px}
   .cxh-chip-2,.cxh-chip-3{display:none}
-  .cxh-chip-0{top:-9%;inset-inline-end:2%}.cxh-chip-1{top:auto;bottom:-18%;inset-inline-start:30%}
+  .cxh-chip-0{display:none}.cxh-chip-1{top:auto;bottom:-18%;inset-inline-start:30%}
 }
 @media(prefers-reduced-motion:reduce){.cxh :is(.cxh-eyebrow,h1,.cxh-description,.cxh-actions,.cxh-notes,.cxh-stage,.cxh-side,.cxh-chip){animation:none!important}}
 
