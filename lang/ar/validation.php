@@ -1,0 +1,47 @@
+<?php
+
+return [
+    'required' => 'حقل :attribute مطلوب.',
+    'present' => 'يجب إرسال حقل :attribute.',
+    'string' => 'يجب أن يكون :attribute نصًا.',
+    'array' => 'يجب أن يكون :attribute قائمة صالحة بالمفاتيح المسموح بها.',
+    'boolean' => 'قيمة :attribute يجب أن تكون نعم أو لا.',
+    'integer' => 'يجب أن يكون :attribute عددًا صحيحًا.',
+    'numeric' => 'يجب أن يكون :attribute رقمًا.',
+    'email' => 'أدخل بريدًا إلكترونيًا صالحًا في :attribute.',
+    'url' => 'أدخل رابطًا صالحًا في :attribute.',
+    'uuid' => 'قيمة :attribute ليست معرّفًا صالحًا.',
+    'date' => 'أدخل تاريخًا صالحًا في :attribute.',
+    'in' => 'القيمة المختارة في :attribute غير صالحة.',
+    'regex' => 'تنسيق :attribute غير صالح.',
+    'unique' => 'قيمة :attribute مستخدمة بالفعل.',
+    'exists' => 'القيمة المختارة في :attribute غير موجودة.',
+    'image' => 'يجب أن يكون :attribute صورة.',
+    'file' => 'يجب أن يكون :attribute ملفًا صالحًا.',
+    'mimes' => 'نوع :attribute غير مدعوم. الأنواع المسموحة: :values.',
+    'mimetypes' => 'نوع :attribute غير مدعوم.',
+    'uploaded' => 'تعذر رفع :attribute.',
+    'max' => [
+        'array' => 'يجب ألا يتجاوز :attribute عدد :max عنصرًا.',
+        'file' => 'يجب ألا يتجاوز حجم :attribute عدد :max كيلوبايت.',
+        'string' => 'يجب ألا يتجاوز :attribute عدد :max حرفًا.',
+        'numeric' => 'يجب ألا تتجاوز قيمة :attribute العدد :max.',
+    ],
+    'min' => [
+        'array' => 'يجب أن يحتوي :attribute على :min عناصر على الأقل.',
+        'file' => 'يجب ألا يقل حجم :attribute عن :min كيلوبايت.',
+        'string' => 'يجب أن يحتوي :attribute على :min أحرف على الأقل.',
+        'numeric' => 'يجب ألا تقل قيمة :attribute عن :min.',
+    ],
+    'password' => [
+        'letters' => 'يجب أن تحتوي كلمة المرور على حروف.',
+        'mixed' => 'يجب أن تحتوي كلمة المرور على حروف كبيرة وصغيرة.',
+        'numbers' => 'يجب أن تحتوي كلمة المرور على رقم.',
+        'symbols' => 'يجب أن تحتوي كلمة المرور على رمز.',
+    ],
+    'attributes' => [
+        'email' => 'البريد الإلكتروني', 'password' => 'كلمة المرور', 'title' => 'العنوان',
+        'slug' => 'معرف الرابط', 'locale' => 'اللغة', 'version' => 'الإصدار', 'name' => 'الاسم',
+        'role' => 'الصلاحية', 'sections' => 'الأقسام', 'file' => 'الملف', 'fields' => 'الحقول',
+    ],
+];

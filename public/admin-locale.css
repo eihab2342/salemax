@@ -1,0 +1,29 @@
+.language-toggle{position:fixed;bottom:68px;left:18px;z-index:25;background:#fff;color:#3d5b46;border:1px solid var(--line);border-radius:100px;font-size:12px;min-height:38px;padding:8px 18px;box-shadow:0 6px 25px #17382f0c}.cms-shell #toast{bottom:120px}.dark .language-toggle{background:#294332;color:#d5edc6;border-color:#456c45}
+html[dir=ltr] :is(.theme-toggle,.language-toggle){left:auto;right:18px}
+html[lang=en] body,html[lang=en] button,html[lang=en] input,html[lang=en] select,html[lang=en] textarea{font-family:'IBM Plex Sans Arabic',Arial,sans-serif}
+html[dir=ltr] .cms-shell .sidebar{right:auto;left:0;border-left:0;border-right:1px solid var(--line)}
+html[dir=ltr] .cms-shell .workspace{margin-right:0;margin-left:260px}
+html[dir=ltr] .cms-shell.studio-active .workspace{margin:0}
+html[dir=ltr] .cms-shell .sidebar nav button{text-align:left}
+html[dir=ltr] .sidebar nav button.active:after{margin-right:0;margin-left:auto}
+html[dir=ltr] .topbar>.actions{margin-right:0;margin-left:auto}
+html[dir=ltr] :is(.tree-select,.studio-url,.page-tile-info>button,.recent-page,.overview-metric,.health-page-heading small,table){text-align:left}
+html[dir=ltr] :is(.studio-tree,.studio-inspector){border-left:0;border-right:1px solid var(--line)}
+html[dir=ltr] .studio-page-title{max-width:280px}
+html[dir=ltr] .overview-hero h1{letter-spacing:-.5px;line-height:1.45}
+html[dir=ltr] .sidebar nav button{font-size:12px}
+html[dir=ltr] .topbar-context{font-size:11px}
+html[dir=ltr] .studio-toolbar .actions{gap:6px}
+html[dir=ltr] .studio-toolbar>.actions>button{font-size:11px}
+html[dir=ltr] .quick-results .quick-result{text-align:left}
+html[dir=ltr] .overview-metric .metric-icon{left:auto;right:20px}
+html[dir=ltr] .overview-metric .metric-label{padding-right:30px}
+html[dir=ltr] .analytics-heading .actions{flex-shrink:0}
+html[dir=ltr] .analytics-totals>div>span{font-size:11px;line-height:1.6}
+html[dir=ltr] .analytics-totals small{line-height:1.7}
+html[dir=ltr] .login-story h1{font-size:clamp(28px,2.5vw,42px);letter-spacing:-1px;line-height:1.45}
+html[dir=ltr] .login-form-wrap h2{line-height:1.4;font-size:27px}
+html[dir=ltr] .note{border-right:0;border-left:3px solid var(--accent)}
+@media(max-width:1200px){html[dir=ltr] .cms-shell .workspace{margin-left:230px}html[dir=ltr] .cms-shell.studio-active .workspace{margin:0}}
+@media(max-width:760px){html[dir=ltr] .cms-shell .workspace{margin:0}html[dir=ltr] .cms-shell .sidebar{left:0;right:auto;transform:translateX(-100%)}html[dir=ltr] .cms-shell .sidebar.mobile-open{transform:translateX(0)}html[dir=ltr] .overview-metric .metric-icon{right:12px}html[dir=ltr] .overview-metric .metric-label{padding-left:0;padding-right:25px}}
+@media(max-width:600px){.language-toggle{bottom:60px;left:12px;font-size:11px;min-height:35px}html[dir=ltr] .analytics-heading .actions{flex-wrap:wrap}}
