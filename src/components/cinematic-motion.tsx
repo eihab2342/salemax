@@ -7,7 +7,7 @@ import { SplitText } from 'gsap/SplitText';
 
 const HEADINGS = '.section-heading h2, .wall-copy h2, .spot-copy h2, .story-copy h2';
 const CARDS = '.service-grid-card, .work-showcase-card, .solution-card, .managed-card, .resource-card, .journey-steps li, .story-step';
-const IMAGES = '.project-card-media>img, .work-showcase-banner img';
+const IMAGES = '.project-card-media>img, .project-card-media>.device, .work-showcase-banner img';
 
 /** Titles use `white-space: pre-line`; SplitText only understands <br>, so turn raw newlines into real breaks first. */
 function breakLines(element: Element) {

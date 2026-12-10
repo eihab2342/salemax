@@ -3,10 +3,11 @@ import type { Content, SiteContext } from '@/lib/types';
 import { safeUrl, siteHref } from '@/lib/links';
 import { AccentTitle, Buttons } from './ui';
 import { Icon } from './icon';
+import { AdaptiveShot } from './adaptive-shot';
 
 function Picture({ src, alt = '' }: { src?: string | null; alt?: string | null }) {
   const url = safeUrl(src);
-  return url && /^(https?:\/\/|\/)/i.test(url) ? <img src={url} alt={alt || ''} loading="lazy" /> : null;
+  return url && /^(https?:\/\/|\/)/i.test(url) ? <AdaptiveShot src={url} alt={alt || ''} /> : null;
 }
 export function ProjectDetail({ content: c, context }: { content: Content; context: SiteContext }) {
   const back = siteHref(c.back_url || '/#selected-projects', context)!;

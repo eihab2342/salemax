@@ -6,6 +6,7 @@ import { stackOffset } from '@/lib/stacking';
 import { StackingCards } from './stacking-cards';
 import { Buttons, SectionHeading } from './ui';
 import { Icon } from './icon';
+import { AdaptiveShot } from './adaptive-shot';
 
 function imageUrl(value?: string | null) { const url = safeUrl(value); return url && /^(https?:\/\/|\/)/i.test(url) ? url : undefined; }
 function contrast(color: string) {
@@ -40,7 +41,7 @@ export function ProjectStack({ content, context, enabled, mobile }: { content: C
               {href && <Link className="project-card-button" href={href}>{item.link_label || (en ? 'Project details' : 'تفاصيل المشروع')}<Icon name="arrow" size={18} /></Link>}
             </div>
             <div className="project-card-media">
-              {image || logo ? <img src={image || logo} alt={item.alt || item.title || ''} loading="lazy" /> : demo ? <div className="project-card-image-empty" aria-hidden="true"><Icon name="smartphone" size={90} /></div> : null}
+              {image || logo ? <AdaptiveShot src={(image || logo)!} alt={item.alt || item.title || ''} /> : demo ? <div className="project-card-image-empty" aria-hidden="true"><Icon name="smartphone" size={90} /></div> : null}
             </div>
           </div>
         </article>;

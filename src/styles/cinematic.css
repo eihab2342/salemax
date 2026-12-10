@@ -59,7 +59,7 @@
 /* ---------- Typography ---------- */
 .website[data-design=cinematic] :is(h1,h2,h3){font-family:var(--site-font)}
 .website[data-design=cinematic] .section-heading h2,
-.website[data-design=cinematic] :is(.service-grid-heading,.project-stack-heading,.work-showcase-layout) .section-heading h2{font-size:clamp(32px,4.4vw,64px);font-weight:800;line-height:1.25;letter-spacing:-.035em}
+.website[data-design=cinematic] :is(.service-grid-heading,.project-stack-heading,.work-showcase-layout) .section-heading h2{font-size:clamp(28px,3.1vw,46px);font-weight:800;line-height:1.3;letter-spacing:-.035em}
 .website[data-design=cinematic][dir=rtl] .section-heading h2{line-height:1.45;letter-spacing:-.01em}
 .website[data-design=cinematic] .section-heading>p{color:var(--muted);font-size:16px;line-height:1.95}
 .website[data-design=cinematic] .accent-text,
@@ -263,7 +263,7 @@
   .website[data-design=cinematic] .split-hero-description{font-size:15px}
   .website[data-design=cinematic] .split-hero .button{min-height:50px;padding:12px 22px;font-size:14px}
   .website[data-design=cinematic] .hero-service-preview{animation:none;transform:none}
-  .website[data-design=cinematic] .section-heading h2{font-size:clamp(28px,8vw,40px)}
+  .website[data-design=cinematic] .section-heading h2{font-size:clamp(24px,6.8vw,32px)}
   .cx-dust>i:nth-child(n+12){display:none}
   .cx-grid{background-size:56px 56px}
   .website[data-design=cinematic] .project-stack .project-stack-face{border-radius:26px}
@@ -364,7 +364,7 @@
 /* ── Orbit hero: headline circled by a 3D ring of real screens ─────────────────── */
 .cxh.cxo{min-height:max(740px,100svh);display:flex;flex-direction:column;justify-content:center;padding:120px 0 0!important;isolation:isolate}
 .cxo .cxh-copy{z-index:2;margin-block:auto}
-.cxo h1{font-size:clamp(46px,6.2vw,108px)}
+.cxo h1{font-size:clamp(38px,4.9vw,82px)}
 .cxo-scene{--p:0;--mx:0;--my:0;position:absolute;inset:0;z-index:0;perspective:2300px;perspective-origin:50% 40%;pointer-events:none}
 .cxo-tilt{position:absolute;left:50%;top:56%;width:0;height:0;transform-style:preserve-3d;transform:rotateX(calc(-17deg - var(--p)*22deg + var(--my)*3deg)) rotateZ(calc(-5deg + var(--mx)*3deg)) scale(calc(1 + var(--p)*.3));transition:transform .5s cubic-bezier(.16,1,.3,1)}
 .cxo-ring{position:absolute;transform-style:preserve-3d;animation:cxo-spin 80s linear infinite}
@@ -380,10 +380,38 @@
 .cxh[data-live=false] .cxo-ring{animation-play-state:paused}
 @media(max-width:767px){
   .cxh.cxo{min-height:0;padding:104px 0 330px!important}
-  .cxo h1{font-size:clamp(36px,10.5vw,54px)}
+  .cxo h1{font-size:clamp(32px,9vw,44px)}
   .cxo-card{--r:min(260px,64vw);--w:min(96px,24vw)}
   .cxo-tilt{top:calc(100% - 225px);transform:rotateX(-11deg) rotateZ(-4deg)}
   .cxo-scene{perspective:1400px}
   .cxo-veil{background:linear-gradient(to bottom,color-mix(in srgb,var(--page-background) 70%,transparent) 55%,transparent 72%)}
 }
 @media(prefers-reduced-motion:reduce){.cxo-ring{animation:none}.cxo-tilt{transition:none}}
+
+/* ── Round 3: calmer headings, light-mode contrast, unified phone frames, mobile service cards ── */
+.website[data-design=cinematic] .section-heading h2{font-size:clamp(28px,3.1vw,46px);line-height:1.3}
+.website[data-design=cinematic] .wall-copy h2{font-size:clamp(34px,5vw,76px)}
+.website[data-design=cinematic] .spot-copy h2{font-size:clamp(30px,3.8vw,58px)}
+.website[data-design=cinematic] .benefits-section .section-heading h2{font-size:clamp(28px,3.1vw,46px)}
+.website[data-design=cinematic] .benefit-copy h3{font-size:clamp(20px,1.9vw,28px)}
+.website[data-design=cinematic] .project-card-copy h3{font-size:clamp(21px,1.9vw,30px)}
+/* Old editorial rules paint the story section white-on-dark; in this design it sits on the page colour. */
+.website[data-design=cinematic] .story-section{color:var(--ink)}
+.website[data-design=cinematic] .story-section :is(.section-heading h2,.story-step h3){color:var(--ink)}
+.website[data-design=cinematic] .story-section :is(.section-heading>p,.story-step p,.eyebrow){color:var(--muted)}
+.website[data-design=cinematic] .story-section .accent-text{color:var(--primary)}
+/* Benefits: the cards stay dark, but the heading above them follows the page theme. */
+.website[data-design=cinematic] .benefits-section .section-heading :is(h2,>p){color:var(--ink)}
+.website[data-design=cinematic] .benefits-section .section-heading>p{color:var(--muted);opacity:1}
+@media(max-width:767px){
+  .website[data-design=cinematic] .section-heading h2,.website[data-design=cinematic] .benefits-section .section-heading h2{font-size:clamp(24px,6.8vw,32px)}
+  .website[data-design=cinematic] .wall-copy h2{font-size:clamp(32px,9vw,44px)}
+  /* Services: one roomy horizontal card per row instead of two cramped columns. */
+  .website[data-design=cinematic] .service-grid-cards{grid-template-columns:1fr!important;gap:14px!important}
+  .website[data-design=cinematic] .service-grid-card{display:grid;grid-template-columns:104px minmax(0,1fr);grid-template-rows:auto auto auto;column-gap:16px;row-gap:6px;align-items:start;padding:14px!important;border-radius:22px}
+  .website[data-design=cinematic] .service-grid-card .service-grid-image{grid-row:1/span 3;width:104px;height:104px;aspect-ratio:1;margin:0;border-radius:16px}
+  .website[data-design=cinematic] .service-grid-card h3{font-size:18px!important;line-height:1.45;margin:2px 0 0}
+  .website[data-design=cinematic] .service-grid-card>p{font-size:13px!important;line-height:1.75;margin:0;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .website[data-design=cinematic] .service-grid-card .service-grid-button{justify-self:start;min-height:38px;padding:8px 40px 8px 14px;font-size:12px;margin-top:4px}
+  .website[dir=rtl][data-design=cinematic] .service-grid-card .service-grid-button{padding:8px 14px 8px 40px}
+}

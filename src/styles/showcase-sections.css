@@ -11,7 +11,7 @@
 .device-screen{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--page-background);border-radius:11%/5.2%}
 .device-tablet .device-screen{border-radius:3%/2.2%}
 .device-browser .device-screen{border-radius:0 0 1.2% 1.2%/0 0 1.8% 1.8%}
-.device-screen>:is(img,video){display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%;user-select:none;-webkit-user-drag:none}
+.device-screen>:is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%;user-select:none;-webkit-user-drag:none}
 .device[data-scroll=true] .device-screen>img{animation:device-scroll 16s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes device-scroll{0%,10%{object-position:50% 0%}48%,60%{object-position:50% 100%}98%,100%{object-position:50% 0%}}
 .device-island{position:absolute;z-index:2;top:4.6%;left:50%;translate:-50% 0;width:30%;height:2.5%;border-radius:99px;background:#000;box-shadow:0 0 0 1px #ffffff10}
@@ -136,3 +136,8 @@
   .story-device.device{transition:opacity .2s}
 }
 .website[data-motion=reduced] :is(.wall-track,.device[data-scroll=true] .device-screen>img){animation:none}
+/* Phone-sized screenshots anywhere on the site share one frame size. */
+.device.adaptive-phone{width:auto;height:100%;max-height:min(560px,70svh);max-width:100%;margin-inline:auto}
+.project-card-media .device.adaptive-phone{height:100%}
+.project-detail-hero .device.adaptive-phone,.project-detail-container .device.adaptive-phone{height:auto;width:min(300px,80%)}
+@media(max-width:767px){.device.adaptive-phone{max-height:62svh}}
