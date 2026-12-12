@@ -52,6 +52,7 @@ import '../styles/project-inquiry.css';
 import '../styles/scrollbars.css';
 import '../styles/showcase-sections.css';
 import '../styles/cinematic.css';
+import '../styles/inner-pages.css';
 
 export const metadata: Metadata = { applicationName: 'Salemax', formatDetection: { telephone: false } };
 export default async function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {

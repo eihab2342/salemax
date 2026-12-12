@@ -19,6 +19,7 @@ export function Website({ site }: { site: SiteData }) {
   const motion = motionOptions(site.settings.motion);
   const font = theme?.font_family;
   const design = theme?.design === 'cinematic' ? 'cinematic' : 'classic';
+  const compactPage = ['website-development', 'mobile-app-development', 'solutions', 'features', 'about', 'contact'].includes(site.page.slug);
   const primary = validColor(theme?.primary_color) || '#e60046';
   const rgb = [1, 3, 5].map(index => parseInt(primary.slice(index, index + 2), 16) / 255).map(channel => channel <= .04045 ? channel / 12.92 : ((channel + .055) / 1.055) ** 2.4);
   const luminance = rgb[0] * .2126 + rgb[1] * .7152 + rgb[2] * .0722;
@@ -30,7 +31,7 @@ export function Website({ site }: { site: SiteData }) {
     '--site-font': font === 'Alexandria' || (design === 'cinematic' && (!font || font === 'system')) ? 'Alexandria, var(--font-arabic)' : font === 'Cairo' ? 'Cairo, var(--font-arabic)' : font === 'Tajawal' ? 'Tajawal, var(--font-arabic)' : font === 'Inter' ? 'Inter, var(--font-latin)' : site.context.locale === 'en' ? 'var(--font-latin)' : 'var(--font-arabic)',
   } as CSSProperties;
   const effects = Object.fromEntries(Object.entries(motion).filter(([, value]) => typeof value === 'boolean').map(([key, value]) => [`data-effect-${key}`, String(value)]));
-  return <div id="top" className="website" {...effects} data-reveal={motion.reveal} data-site-theme={mode} data-design={design} lang={site.context.locale} dir={site.settings.brand?.direction === 'ltr' ? 'ltr' : 'rtl'} style={styles}>
+  return <div id="top" className="website" {...effects} data-page-density={compactPage ? 'compact' : undefined} data-reveal={motion.reveal} data-site-theme={mode} data-design={design} lang={site.context.locale} dir={site.settings.brand?.direction === 'ltr' ? 'ltr' : 'rtl'} style={styles}>
     <a className="skip-link" href="#main-content">{site.settings.interface?.skip_link}</a>
     {design === 'cinematic' && <CinematicBackdrop />}
     <ExperienceEffects settings={site.settings.motion} />

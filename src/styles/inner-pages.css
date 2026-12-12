@@ -1,0 +1,31 @@
+/* A quieter reading scale for service, process, about and contact pages. */
+.website[data-design][data-page-density=compact] .hero.split-hero[data-variant]{padding:64px 0 36px}
+.website[data-design][data-page-density=compact] .split-hero-layout{min-height:0;gap:clamp(28px,4vw,64px)}
+.website[data-design][data-page-density=compact] .hero h1{font-size:clamp(28px,3vw,46px);font-weight:700;line-height:1.5;letter-spacing:-.02em;margin-bottom:20px}
+.website[data-design][data-page-density=compact] :is(.split-hero-description,.cinematic-description){font-size:15px;line-height:1.95;max-width:60ch;margin-bottom:22px}
+.website[data-design][data-page-density=compact] .split-hero .button{min-height:46px;padding:10px 22px;font-size:13px}
+.website[data-design][data-page-density=compact] .split-hero-services h2{font-size:14px}
+.website[data-design][data-page-density=compact] .split-hero-services li{font-size:12px}
+.website[data-design][data-page-density=compact] .split-hero-image{max-height:420px}
+.website[data-design][data-page-density=compact] .split-hero-fallback{min-height:300px}
+.website[data-design][data-page-density=compact] .section{padding-block:48px}
+.website[data-design][data-page-density=compact] .section-heading h2{font-size:clamp(23px,2.1vw,32px);font-weight:700;line-height:1.55;letter-spacing:-.015em}
+.website[data-design][data-page-density=compact] :is(.section-heading>p,.service-grid-heading>p,.prose-body){font-size:15px;line-height:2}
+.website[data-design][data-page-density=compact] .prose-body{max-width:75ch}
+.website[data-design][data-page-density=compact] :is(.service-grid-card h3,.story-step h3){font-size:19px;line-height:1.6}
+.website[data-design][data-page-density=compact] :is(.service-grid-card>p,.story-step p,.faq-list p){font-size:14px;line-height:1.9}
+.website[data-design][data-page-density=compact] .service-grid-heading{margin-bottom:28px}
+.website[data-design][data-page-density=compact] .contact-form-wrap{padding:28px}
+.website[data-design][data-page-density=compact] .form-field>label{font-size:13px}
+.website[data-design][data-page-density=compact] .form-field :is(input,select,textarea){font-size:16px}
+
+@media(max-width:760px){
+  .website[data-design][data-page-density=compact] .hero.split-hero[data-variant]{padding:36px 0 24px}
+  .website[data-design][data-page-density=compact] .hero h1{font-size:clamp(26px,6.5vw,34px);line-height:1.5;margin-bottom:16px}
+  .website[data-design][data-page-density=compact] :is(.split-hero-description,.section-heading>p,.service-grid-heading>p,.prose-body){font-size:14px;line-height:1.95}
+  .website[data-design][data-page-density=compact] .section{padding-block:34px}
+  .website[data-design][data-page-density=compact] .section-heading h2{font-size:clamp(22px,5.5vw,27px)}
+  .website[data-design][data-page-density=compact] .split-hero-media{max-width:440px}
+  .website[data-design][data-page-density=compact] .split-hero-image{max-height:300px}
+  .website[data-design][data-page-density=compact] .contact-form-wrap{padding:22px 18px}
+}
