@@ -13,4 +13,9 @@ async function load(props: Props) {
   return { ...site, context: { ...site.context, projectFeatures: readProjectFeatures(typeof query.project_features === 'string' ? query.project_features : null) } };
 }
 export async function generateMetadata(props: Props): Promise<Metadata> { return pageMetadata(await load(props)); }
-export default async function Page(props: Props) { return <Website site={await load(props)} />; }
+export default async function Page(props: Props) {
+  const site = await load(props);
+  // The motion layer rewrites heading DOM (SplitText, pin spacers), so React must mount a fresh tree per language
+  // and page instead of patching it in place; otherwise the previous language's headings stay on screen.
+  return <Website key={`${site.context.locale}:${site.page.slug}`} site={site} />;
+}

@@ -1,7 +1,7 @@
 'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { DeviceFrame } from './device-frame';
+import { DeviceFrame, isPhoneMockup } from './device-frame';
 
 /** Portrait (phone-sized) screenshots are presented in the house phone frame; everything else renders as a plain image. */
 export function AdaptiveShot({ src, alt = '' }: { src: string; alt?: string }) {
@@ -10,15 +10,7 @@ export function AdaptiveShot({ src, alt = '' }: { src: string; alt?: string }) {
   useEffect(() => {
     const node = image.current;
     if (!node) return;
-    // A raw screen capture is framed; an image that already *is* a device mock-up must not get a second bezel.
-    // JPEGs cannot carry the transparent corners of a mock-up, so any portrait JPEG is a capture. PNG/WebP
-    // mock-ups (bezel included) sit around 2:1, while modern phone captures are ≈2.16:1 or taller.
-    const check = () => {
-      if (!node.naturalWidth) return;
-      const ratio = node.naturalHeight / node.naturalWidth;
-      const jpeg = /\.jpe?g(?:[?#]|$)/i.test(src);
-      if (jpeg ? ratio > 1.3 : ratio >= 2.12) setPhone(true);
-    };
+    const check = () => { if (node.naturalWidth && node.naturalHeight / node.naturalWidth > 1.6 && !isPhoneMockup(node)) setPhone(true); };
     if (node.complete) check();
     node.addEventListener('load', check);
     return () => node.removeEventListener('load', check);

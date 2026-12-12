@@ -5,8 +5,19 @@
 
 /* ---------- Device frames ---------- */
 .device{position:relative;display:flex;flex-direction:column;background:linear-gradient(160deg,#2a2328,#0c090b 60%);box-shadow:0 0 0 1px #ffffff14 inset,0 30px 60px -25px #000a,0 10px 25px -15px color-mix(in srgb,var(--primary) 50%,transparent);isolation:isolate}
-.device-phone{aspect-ratio:9/19.3;border-radius:14%/6.6%;padding:3.4%}
-.device-tablet{aspect-ratio:3/4;border-radius:6%/4.5%;padding:3.2%}
+/* Slim phone: hairline metal rim, thin black bezel. Insets are percentages of the phone itself —
+   percentage padding would follow the parent's width and balloon the bezel inside wide cards. */
+.device-phone{aspect-ratio:494/1024;border-radius:15.5%/7.5%;background:#050505;box-shadow:inset 0 0 0 1px #c9c5c8,inset 0 0 0 2px #6d686b,0 30px 60px -25px #000a,0 10px 25px -15px color-mix(in srgb,var(--primary) 50%,transparent)}
+.device-phone .device-screen{position:absolute;inset:1.7% 3.5%;border-radius:12.8%/6.2%}
+.device-phone::before,.device-phone::after{content:'';position:absolute;z-index:-1;width:1.2%;border-radius:2px;background:linear-gradient(90deg,#8d888b,#d5d1d4)}
+.device-phone::before{left:-.8%;top:20%;height:15%;background:linear-gradient(#b5b0b3 0 44%,transparent 44% 56%,#b5b0b3 56%)}
+.device-phone::after{right:-.8%;top:25%;height:10%}
+.device-phone[data-mockup]{background:none;box-shadow:none;filter:drop-shadow(0 22px 28px #0005)}
+.device-phone[data-mockup]::before,.device-phone[data-mockup]::after,.device-phone[data-mockup] .device-island{display:none}
+.device-phone[data-mockup] .device-screen{inset:0;border-radius:0;background:none}
+.device-phone[data-mockup] .device-screen>img{object-fit:contain;animation:none}
+.device-tablet{aspect-ratio:3/4;border-radius:6%/4.5%;padding:0}
+.device-tablet>.device-screen{position:absolute;inset:2.1% 2.8%}
 .device-browser{aspect-ratio:16/10.6;border-radius:1.6%/2.4%;padding:0 .8% .8%}
 .device-screen{position:relative;flex:1;min-height:0;overflow:hidden;background:var(--page-background);border-radius:11%/5.2%}
 .device-tablet .device-screen{border-radius:3%/2.2%}
@@ -14,7 +25,7 @@
 .device-screen>:is(img,video){position:absolute;inset:0;display:block;width:100%;height:100%;object-fit:cover;object-position:50% 0%;user-select:none;-webkit-user-drag:none}
 .device[data-scroll=true] .device-screen>img{animation:device-scroll 16s cubic-bezier(.65,0,.35,1) infinite}
 @keyframes device-scroll{0%,10%{object-position:50% 0%}48%,60%{object-position:50% 100%}98%,100%{object-position:50% 0%}}
-.device-island{position:absolute;z-index:2;top:4.6%;left:50%;translate:-50% 0;width:30%;height:2.5%;border-radius:99px;background:#000;box-shadow:0 0 0 1px #ffffff10}
+.device-island{position:absolute;z-index:2;top:2.7%;left:50%;translate:-50% 0;width:27%;height:3.3%;border-radius:99px;background:#000;box-shadow:0 0 0 1px #ffffff10}
 .device-bar{display:flex;align-items:center;gap:1.1%;height:7.2%;min-height:14px;padding-inline:1.8%;direction:ltr}
 .device-bar>i{width:1.1%;aspect-ratio:1;min-width:6px;border-radius:50%;background:#ff5f57}
 .device-bar>i:nth-child(2){background:#febc2e}.device-bar>i:nth-child(3){background:#28c840}
@@ -62,7 +73,7 @@
 .story-glow{position:absolute;width:70%;aspect-ratio:1;border-radius:50%;background:radial-gradient(circle,color-mix(in srgb,var(--primary) 38%,transparent),transparent 68%);filter:blur(30px);animation:story-breathe 7s ease-in-out infinite}
 @keyframes story-breathe{50%{scale:1.15;opacity:.7}}
 .story-screens{position:relative;height:100%;max-width:100%}
-.story[data-frame=phone] .story-screens{aspect-ratio:9/19.3;max-height:700px}
+.story[data-frame=phone] .story-screens{aspect-ratio:494/1024;max-height:700px}
 .story[data-frame=tablet] .story-screens{aspect-ratio:3/4;max-height:680px}
 .story[data-frame=browser] .story-screens{width:100%;height:auto;aspect-ratio:16/10.6}
 .story-device.device{position:absolute;inset:0;width:100%;height:100%;aspect-ratio:auto;opacity:var(--story-state);transform:translateY(calc((1 - var(--story-state))*34px)) scale(calc(.93 + var(--story-state)*.07)) rotate(calc((1 - var(--story-state))*-3deg));transition:opacity .6s ease,transform .9s cubic-bezier(.16,1,.3,1)}
@@ -141,3 +152,5 @@
 .project-card-media .device.adaptive-phone{height:100%}
 .project-detail-hero .device.adaptive-phone,.project-detail-container .device.adaptive-phone{height:auto;width:min(300px,80%)}
 @media(max-width:767px){.device.adaptive-phone{max-height:62svh}}
+/* Keep the card's decorative glow behind the project image instead of tinting it. */
+.project-card-media{position:relative;z-index:1}

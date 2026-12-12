@@ -21,7 +21,7 @@ function HeroTitle({ text, accent }: { text?: string | null; accent?: string | n
     return () => window.clearInterval(timer);
   }, [words.length]);
   if (!match || words.length < 2) return <AccentTitle text={text} accent={accent} />;
-  return <>{match[1]}<span className="cxh-rotator" aria-live="off"><span className="visually-hidden">{words.join('، ')}</span><span className="cxh-rotator-word accent-text" key={index} aria-hidden="true">{words[index]}</span></span>{match[3]}</>;
+  return <>{match[1]}<span className="cxh-rotator" aria-live="off"><span className="visually-hidden">{words.join(/[\u0600-\u06ff]/.test(words[0]) ? '، ' : ', ')}</span><span className="cxh-rotator-word accent-text" key={index} aria-hidden="true">{words[index]}</span></span>{match[3]}</>;
 }
 
 /** Headline orbited by a 3D ring of real project screens; the ring tilts with the pointer and steepens on scroll. */
