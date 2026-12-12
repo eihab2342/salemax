@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
-import type { Content, Item, SiteContext } from '@/lib/types';
+import type { Content, SiteContext } from '@/lib/types';
 import { AccentTitle, Buttons } from './ui';
 import { Icon } from './icon';
 import { isVideo, mediaSource } from './device-frame';
@@ -25,7 +25,7 @@ function HeroTitle({ text, accent }: { text?: string | null; accent?: string | n
 }
 
 /** Headline orbited by a 3D ring of real project screens; the ring tilts with the pointer and steepens on scroll. */
-export function CinematicHeroStage({ content, context, marquee, pool = [] }: { content: Content; context: SiteContext; marquee: string[]; pool?: Item[] }) {
+export function CinematicHeroStage({ content, context, marquee }: { content: Content; context: SiteContext; marquee: string[] }) {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
     const node = stage.current;
@@ -51,8 +51,8 @@ export function CinematicHeroStage({ content, context, marquee, pool = [] }: { c
     window.addEventListener('pointermove', move, { passive: true });
     return () => { cancelAnimationFrame(frame); window.removeEventListener('scroll', request); window.removeEventListener('resize', request); window.removeEventListener('pointermove', move); };
   }, []);
-  // The orbit is fed by the hero screens plus every screen on the page's showcase wall.
-  const sources = [...(content.screens || []), ...pool].map(item => mediaSource(item.image)).filter((src): src is string => !!src);
+  // The orbit shows exactly the hero's own images from the dashboard; a short list repeats to close the circle.
+  const sources = (content.screens || []).map(item => mediaSource(item.image)).filter((src): src is string => !!src);
   const unique = [...new Set(sources)];
   const ring = unique.length ? Array.from({ length: Math.max(10, Math.min(14, unique.length)) }, (_, i) => unique[i % unique.length]) : [];
   return <>
