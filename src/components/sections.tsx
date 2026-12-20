@@ -62,7 +62,7 @@ export function SectionRenderer({ section, index, site }: { section: Section; in
   }
   if (section.type === 'solutions') {
     if (!items.length) return null;
-    return <section {...props} className="section service-grid-section"><div className="container"><ServiceGrid content={content} context={context} /></div></section>;
+    return <section {...props} className="section service-grid-section"><div className="container"><ServiceGrid content={site.page.slug === 'solutions' ? { ...content, image_fit: 'contain' } : content} context={context} /></div></section>;
   }
   if (section.type === 'projects') {
     if (!context.preview && !items.some(item => item.title || mediaUrl(item.image) || item.description)) return null;
