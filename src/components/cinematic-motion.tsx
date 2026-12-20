@@ -37,7 +37,6 @@ export function CinematicMotion() {
 
     const splits: SplitText[] = [];
     const cleanups: Array<() => void> = [];
-    const media = gsap.matchMedia();
 
     const ctx = gsap.context(() => {
       /* 1 — Hero intro: masked line reveal, staged copy, device rig rising out of the fold. */
@@ -54,9 +53,6 @@ export function CinematicMotion() {
         }
         intro.from(hero.querySelectorAll('.cxh-eyebrow, .cxh-description, .cxh-actions, .cxh-notes'), { y: 34, autoAlpha: 0, duration: 1.2, stagger: 0.09 }, 0.25)
           .from(hero.querySelector('.cxo-scene'), { scale: 0.55, autoAlpha: 0, duration: 2.2, ease: 'expo.out' }, 0.2);
-        gsap.to(hero.querySelector('.cxh-copy'), { yPercent: -28, autoAlpha: 0.15, ease: 'none', scrollTrigger: { trigger: hero, start: 'top top', end: 'bottom 30%', scrub: true } });
-        const marquee = hero.querySelector('.cx-marquee');
-        if (marquee) gsap.fromTo(marquee, { xPercent: 6 }, { xPercent: -6, ease: 'none', scrollTrigger: { trigger: marquee, start: 'top bottom', end: 'bottom top', scrub: true } });
       }
 
       /* 2 — Every section title: lines rise from behind a mask as they enter. */
@@ -90,21 +86,6 @@ export function CinematicMotion() {
         });
       });
 
-      /* 5 — Showcase wall: pinned "fly-through" — the tilted wall flattens and swallows the viewport. */
-      site.querySelectorAll<HTMLElement>('.wall-section').forEach(section => {
-        const stage = section.querySelector('.wall-stage'), copy = section.querySelector('.wall-copy'), veil = section.querySelector('.wall-veil');
-        if (!stage || !copy) return;
-        media.add('(min-width: 768px)', () => {
-          const flight = gsap.timeline({ scrollTrigger: { trigger: section, start: 'top top', end: '+=70%', scrub: 0.3, pin: true, anticipatePin: 1 } });
-          // Explicit start values: an unset custom property would otherwise tween from 0 (a collapsed wall).
-          const tilt = getComputedStyle(stage);
-          flight.fromTo(stage, { '--wall-x': tilt.getPropertyValue('--wall-x').trim() || '24deg', '--wall-z': tilt.getPropertyValue('--wall-z').trim() || '-14deg', '--wall-s': 1 },
-            { '--wall-x': '0deg', '--wall-z': '0deg', '--wall-s': 1.45, ease: 'power2.inOut', immediateRender: false }, 0)
-            .to(copy, { scale: 1.6, autoAlpha: 0, filter: 'blur(14px)', ease: 'power2.in' }, 0)
-            .to(veil, { autoAlpha: 0.25, ease: 'none' }, 0);
-        });
-      });
-
       /* 6 — Heavy looping visuals only run while on screen. */
       site.querySelectorAll<HTMLElement>('.wall-section, .story-section, .spot-section, .cxh').forEach(section => {
         ScrollTrigger.create({ trigger: section, start: 'top bottom', end: 'bottom top', onToggle: self => { section.dataset.live = String(self.isActive); } });
@@ -114,12 +95,6 @@ export function CinematicMotion() {
       const footer = site.querySelector('.footer-main');
       if (footer) gsap.from(footer, { y: 80, autoAlpha: 0, duration: 1.3, ease: 'expo.out', scrollTrigger: { trigger: footer, start: 'top 92%', once: true } });
     }, site);
-
-    /* 8 — Velocity skew: marquees and the wall lean into fast scrolling. */
-    const skewTargets = site.querySelectorAll<HTMLElement>('.cx-marquee-group');
-    const skew = gsap.quickTo(skewTargets, 'skewX', { duration: 0.6, ease: 'power3' });
-    const velocity = ScrollTrigger.create({ onUpdate: self => skew(gsap.utils.clamp(-12, 12, self.getVelocity() / -260)) });
-    cleanups.push(() => velocity.kill());
 
     /* 9 — Magnetic buttons + cursor follower (fine pointers only). */
     if (finePointer) {
@@ -165,7 +140,7 @@ export function CinematicMotion() {
       window.removeEventListener('load', refresh);
       resize?.disconnect(); clearTimeout(settle);
       cleanups.forEach(fn => fn());
-      media.revert(); ctx.revert(); splits.forEach(split => split.revert());
+      ctx.revert(); splits.forEach(split => split.revert());
       delete site.dataset.gsap;
     };
   }, []);

@@ -28,22 +28,27 @@ function HeroTitle({ text, accent }: { text?: string | null; accent?: string | n
 export function CinematicHeroStage({ content, context, marquee }: { content: Content; context: SiteContext; marquee: string[] }) {
   const stage = useRef<HTMLDivElement>(null);
   useEffect(() => {
-    const node = stage.current;
-    if (!node) return;
+    // Only the tilt element's own transform changes: a CSS variable on the scene would restyle all ring cards every frame.
+    const tilt = stage.current?.firstElementChild as HTMLElement | null;
+    if (!tilt) return;
     const reduced = window.matchMedia('(prefers-reduced-motion: reduce)');
     const pointer = window.matchMedia('(hover: hover) and (pointer: fine)');
+    const wide = window.matchMedia('(min-width: 768px)');
     let frame = 0, mx = 0, my = 0;
     const paint = () => {
       frame = 0;
+      if (!wide.matches) { tilt.style.transform = ''; return; }
       const p = reduced.matches ? 1 : Math.min(1, Math.max(0, window.scrollY / (window.innerHeight * .75)));
-      node.style.setProperty('--p', p.toFixed(4));
-      node.style.setProperty('--mx', (reduced.matches ? 0 : mx).toFixed(3));
-      node.style.setProperty('--my', (reduced.matches ? 0 : my).toFixed(3));
+      if (p >= 1 && tilt.dataset.settled) return;
+      tilt.dataset.settled = p >= 1 ? '1' : '';
+      const x = reduced.matches ? 0 : mx, y = reduced.matches ? 0 : my;
+      tilt.style.transform = `rotateX(${(-17 - p * 22 + y * 3).toFixed(2)}deg) rotateZ(${(-5 + x * 3).toFixed(2)}deg)`;
     };
     const request = () => { if (!frame) frame = requestAnimationFrame(paint); };
     const move = (event: PointerEvent) => {
       if (!pointer.matches || event.pointerType === 'touch') return;
-      mx = event.clientX / window.innerWidth * 2 - 1; my = event.clientY / window.innerHeight * 2 - 1; request();
+      mx = event.clientX / window.innerWidth * 2 - 1; my = event.clientY / window.innerHeight * 2 - 1;
+      delete tilt.dataset.settled; request();
     };
     paint();
     window.addEventListener('scroll', request, { passive: true });
