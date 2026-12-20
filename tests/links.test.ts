@@ -24,3 +24,11 @@ test('style colors accept only six-digit hex values', () => {
   assert.equal(validColor('#f0643b'), '#f0643b');
   for (const value of ['red', '#fff', 'url(evil)', '#ffffff;display:none']) assert.equal(validColor(value), undefined);
 });
+
+test('contact links reach the inquiry form while retaining locale, query and preview access', () => {
+  assert.equal(siteHref('/contact', { locale: 'ar', preview: false }), '/contact#contact-form');
+  assert.equal(siteHref('/contact/', { locale: 'en', preview: false }), '/contact/?lang=en#contact-form');
+  assert.equal(siteHref('/contact?source=quote', { locale: 'en', preview: false }), '/contact?source=quote&lang=en#contact-form');
+  assert.equal(siteHref('/contact#offices', { locale: 'ar', preview: false }), '/contact#offices');
+  assert.equal(siteHref('/contact', { locale: 'en', preview: true, token: { expires: '999999', signature: 'signed' } }), '/preview/contact?locale=en&expires=999999&signature=signed#contact-form');
+});

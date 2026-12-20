@@ -26,5 +26,5 @@ test('invalid or oversized URL payloads are ignored and external destinations fa
   for (const payload of ['not json', '{"name":"test"}', '[42]', '["text\\ncontrol"]', JSON.stringify(Array(17).fill('a')), JSON.stringify(['a'.repeat(101)])]) assert.deepEqual(readProjectFeatures(payload), []);
   assert.deepEqual(readProjectFeatures('["CRM","CRM"]'), ['CRM']);
   assert.equal(projectBrief([], 'en'), '');
-  assert.equal(projectContactHref('https://external.example', [], { locale: 'ar', preview: false }), '/contact');
+  assert.equal(projectContactHref('https://external.example', [], { locale: 'ar', preview: false }), '/contact#contact-form');
 });

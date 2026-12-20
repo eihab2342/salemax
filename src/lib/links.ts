@@ -17,6 +17,9 @@ export function siteHref(value: string | null | undefined, context: SiteContext)
   const safe = safeUrl(value);
   if (!safe || !safe.startsWith('/')) return safe;
   const url = new URL(safe, 'https://internal.invalid');
+  // Contact calls to action should land on the inquiry form, including
+  // when the visitor is already on the contact page.
+  if (/^\/contact\/?$/.test(url.pathname) && !url.hash) url.hash = 'contact-form';
   if (context.preview && context.token) {
     const slug = url.pathname === '/' ? 'home' : url.pathname.slice(1);
     url.pathname = '/preview/' + slug;

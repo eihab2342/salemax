@@ -33,7 +33,7 @@ export function ContactForm({ form, labels, preview, projectFeatures = [], confi
     } catch { setMessage(labels.form_error || ''); }
     finally { setSending(false); }
   }
-  return <div className={`contact-form-wrap ${variant === 'inquiry' ? 'inquiry-form-layout' : ''}`} data-has-configuration={!!features.length}>
+  return <div id={variant === 'default' && form.slug === 'contact' ? 'contact-form' : undefined} tabIndex={-1} className={`contact-form-wrap ${variant === 'inquiry' ? 'inquiry-form-layout' : ''}`} data-has-configuration={!!features.length}>
     {!!features.length && <aside className="form-project-configuration"><div className="inquiry-configuration-heading"><span><Icon name="layers" size={22} /></span><h3>{configurationLabel || (form.locale === 'en' ? 'Your project configuration' : 'تكوين مشروعك')}</h3><b>{features.length}</b></div><ul>{features.map(feature => <li key={feature}><Icon name="check" size={14} />{feature}</li>)}</ul>{variant === 'inquiry' && <><p className="inquiry-configuration-note">{form.locale === 'en' ? 'These features will be included with your inquiry.' : 'الاختيارات دي هتتبعت مع طلبك لفريقنا.'}</p>{onEditConfiguration && <button className="inquiry-edit-configuration" type="button" onClick={onEditConfiguration}>{form.locale === 'en' ? 'Edit configuration' : 'تعديل التكوين'}<Icon name="arrow" size={14} /></button>}</>}</aside>}
     <div ref={status} tabIndex={-1} role={success ? 'status' : 'alert'} className={success ? 'form-success' : 'form-status'}>
       {success && <span><Icon name="circlecheck" size={30} /></span>}{message && <p>{message}</p>}
