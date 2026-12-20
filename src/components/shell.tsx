@@ -1,6 +1,6 @@
 'use client';
 
-import Link from 'next/link';
+import { SiteLink as Link } from './site-link';
 import { useEffect, useState, useId } from 'react';
 import { usePathname } from 'next/navigation';
 import { siteHref, safeUrl } from '@/lib/links';

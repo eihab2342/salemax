@@ -1,4 +1,4 @@
-import Link from 'next/link';
+import { SiteLink as Link } from './site-link';
 import type { ButtonData, Content, SiteContext } from '@/lib/types';
 import { siteHref } from '@/lib/links';
 import { Icon } from './icon';
