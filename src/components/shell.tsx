@@ -114,11 +114,21 @@ export function Footer({ settings, context }: { settings: Settings; context: Sit
       <FooterGroups columns={settings.footer?.columns} context={context} />
     </div>
     {!settings.footer?.hide_wordmark && settings.brand?.name && <div className="footer-signature" aria-hidden="true"><span>{settings.brand.name}</span><Icon name="arrow" size={90} /></div>}
-    <div className="footer-bottom"><span className="footer-copyright">{settings.footer?.copyright}</span>
+    <div className="footer-bottom"><span className="footer-copyright"><Copyright text={settings.footer?.copyright} name={settings.footer?.owner_name} url={settings.footer?.owner_url} /></span>
       <VisitorThemeToggle settings={settings} preview={context.preview} />
       {settings.social?.items?.some(item => safeUrl(item.url)) && <div className="footer-social"><span>{settings.footer?.social_title}</span><div className="social-links">{settings.social.items.filter(item => safeUrl(item.url)).map((item, index) => <Link key={index} href={safeUrl(item.url)!} aria-label={item.label || undefined}><Icon name={item.icon || 'globe'} size={18} /><span>{item.label}</span></Link>)}</div></div>}
       <div className="footer-legal">{settings.footer?.legal_links?.map((item, index) => <RichLink key={index} item={item} context={context} />)}</div>
       <a href="#top" className="back-top">{settings.interface?.back_to_top}<Icon name="arrow" size={16} /></a>
     </div>
   </div>{settings.utilities?.show_whatsapp && safeUrl(settings.contact?.whatsapp_url) && <a className={`floating-contact floating-${settings.utilities.floating_position || 'right'}`} href={safeUrl(settings.contact?.whatsapp_url)!} target="_blank" rel="noopener noreferrer"><Icon name="messages" size={24} /><span>{settings.utilities.whatsapp_label || 'WhatsApp'}</span></a>}</footer>;
+}
+
+/** The owner company's name inside the copyright line becomes its link; when the line doesn't mention it, it is appended. */
+function Copyright({ text, name, url }: { text?: string; name?: string; url?: string }) {
+  const href = safeUrl(url), label = name?.trim();
+  if (!href || !label) return <>{text}</>;
+  const link = <a className="footer-owner" href={href} target="_blank" rel="noopener">{label}</a>;
+  const at = text?.indexOf(label) ?? -1;
+  if (!text || at < 0) return <>{text}{text && ' · '}{link}</>;
+  return <>{text.slice(0, at)}{link}{text.slice(at + label.length)}</>;
 }

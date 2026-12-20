@@ -45,7 +45,7 @@ export type Settings = {
   motion?: MotionSettings;
   brand?: { name?: string; tagline?: string; logo?: string; logo_dark?: string; favicon?: string; direction?: string };
   navigation?: { items?: NavItem[]; buttons?: ButtonData[] };
-  footer?: { layout?: 'directory' | 'classic'; title?: string; social_title?: string; hide_wordmark?: boolean; description?: string; copyright?: string; columns?: { title?: string; hidden?: boolean; links?: NavItem[] }[]; legal_links?: NavItem[] };
+  footer?: { layout?: 'directory' | 'classic'; title?: string; social_title?: string; hide_wordmark?: boolean; description?: string; copyright?: string; owner_name?: string; owner_url?: string; columns?: { title?: string; hidden?: boolean; links?: NavItem[] }[]; legal_links?: NavItem[] };
   utilities?: { show_booking?: boolean; booking_label?: string; show_call?: boolean; call_label?: string; show_login?: boolean; login_label?: string; show_whatsapp?: boolean; whatsapp_label?: string; floating_position?: 'right' | 'left'; show_theme_toggle?: boolean; light_label?: string; dark_label?: string };
   contact?: { email?: string; phone?: string; whatsapp_url?: string; login_url?: string; booking_url?: string; address?: string };
   social?: { items?: (ButtonData & { icon?: string })[] };
