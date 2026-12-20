@@ -8,6 +8,12 @@
 .service-grid-layout[data-image-fit=contain] .service-grid-image{aspect-ratio:auto;display:grid;place-items:center}
 .service-grid-layout[data-image-fit=contain] .service-grid-image>img{height:auto;max-height:100%;object-fit:contain}
 .website .service-grid-layout[data-image-fit=contain] .service-grid-card:hover .service-grid-image>img{scale:1}
+/* On phones, artwork with its own title spans the card so the title stays readable. */
+@media(max-width:767px){
+ .website[data-design=cinematic] .service-grid-layout[data-image-fit=contain] .service-grid-card{display:flex;flex-direction:column;align-items:stretch}
+ .website[data-design=cinematic] .service-grid-layout[data-image-fit=contain] .service-grid-card .service-grid-image{width:100%;height:auto;aspect-ratio:auto;margin:0 0 12px}
+ .website[data-design=cinematic] .service-grid-layout[data-image-fit=contain] .service-grid-card .service-grid-button{align-self:flex-start}
+}
 @media(max-width:767px){
  .service-grid-cards{grid-template-columns:repeat(var(--service-mobile-columns,1),minmax(0,1fr))}
  .service-grid-layout[data-mobile-columns="2"] .service-grid-cards{gap:28px 12px}
