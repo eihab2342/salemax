@@ -165,7 +165,7 @@
 .website[data-design=cinematic] .service-grid-image{border-radius:20px;background:color-mix(in srgb,var(--primary) 10%,transparent)}
 .website[data-design=cinematic] .service-grid-image>img{transition:scale .9s var(--cx-ease)}
 .website[data-design=cinematic] .service-grid-card:hover .service-grid-image>img{scale:1.06}
-.website[data-design=cinematic] .service-grid-card :is(h3,>p){padding-inline:10px}
+.website[data-design=cinematic] .service-grid-card>:is(h3,p){padding-inline:10px}
 .website[data-design=cinematic] .service-grid-card h3{font-size:22px;font-weight:700;margin-top:8px}
 .website[data-design=cinematic] .service-grid-button{margin-inline:10px}
 .website[data-design=cinematic] .service-grid-image-fallback{background:radial-gradient(circle at 30% 20%,color-mix(in srgb,var(--primary) 40%,transparent),transparent 60%),var(--cx-deep);color:#fff}

@@ -98,7 +98,7 @@ function FooterGroups({ columns, context }: { columns: NonNullable<Settings['foo
     return () => media.removeEventListener('change', update);
   }, []);
   return <div className="footer-columns">{columns?.filter(column => !column.hidden).map((column, index) => <details className="footer-group" open={wide || expanded === index} key={index}>
-    <summary onClick={event => { event.preventDefault(); if (!wide) setExpanded(expanded === index ? null : index); }}><h3>{column.title}</h3><Icon name="chevron" size={18} /></summary>
+    <summary onClick={event => { event.preventDefault(); if (!wide) setExpanded(expanded === index ? null : index); }}><h3>{column.title}</h3><Icon name="down" size={18} /></summary>
     <div className="footer-group-links">{column.links?.map((link, i) => <RichLink item={link} context={context} key={i} />)}</div>
   </details>)}</div>;
 }

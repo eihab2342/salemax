@@ -1,0 +1,97 @@
+/* ==========================================================================
+   Cinematic design on phones (≤767px). Loaded last, so every phone-only layout decision lives here.
+   Rhythm: 18px page gutter, 56px section padding, 22px card radius, start-aligned section headings, 44px tap targets.
+   ========================================================================== */
+
+/* Light theme: these footer pieces kept colours meant for a dark footer. */
+.website[data-design=cinematic] .site-footer .back-top{color:var(--ink)}
+.website[data-design=cinematic] .site-footer .footer-tagline{color:var(--muted);opacity:1}
+/* Form labels were a fixed green that vanished on the dark theme. */
+.website[data-design=cinematic] .form-field>label{color:var(--ink);font-size:13px}
+
+@media(max-width:767px){
+  .website[data-design=cinematic] :is(.project-stack,.work-showcase-section,.service-grid-section,.benefits-section,.project-showcase-section)>.container{width:calc(100% - 36px)}
+  .website[data-design=cinematic] :is(.project-stack,.work-showcase-section,.service-grid-section,.benefits-section,.story-section,.journey-section,.builder-section){padding-block:56px!important}
+
+  /* One alignment for every section heading. */
+  .website[data-design=cinematic] main :is(.work-showcase-layout,.benefits-section)>.section-heading,
+  .website[data-design=cinematic] main :is(.work-showcase-layout,.benefits-section) .section-heading{text-align:start;margin:0 0 28px}
+  .website[data-design=cinematic] main :is(.work-showcase-layout,.benefits-section) .section-heading>p{margin:12px 0 0;font-size:14px;line-height:1.9}
+
+  /* Hero: centred, equal-width actions and clear air between the notes and the ring. */
+  .cxh.cxo{padding:118px 0 372px!important}
+  .cxo-tilt{top:calc(100% - 208px)}
+  .website[data-design=cinematic] .cxh-actions{flex-direction:column;align-items:stretch;width:min(300px,100%);gap:12px;margin-top:26px}
+  .website[data-design=cinematic] .cxh-actions .button{width:100%;justify-content:center;min-height:52px}
+  .cxh-notes{gap:8px 16px;margin-top:22px}
+  .website[data-design=cinematic] .split-hero .button-row{flex-direction:column;align-items:stretch;width:min(300px,100%);margin-inline:auto;gap:12px}
+  .website[data-design=cinematic] .split-hero .button-row .button{width:100%;justify-content:center}
+
+  /* Wall: quieter screens behind the copy so the text always reads. */
+  .wall{min-height:min(100svh,760px)}
+  .wall-veil{background:radial-gradient(ellipse 95% 44% at 50% 50%,color-mix(in srgb,var(--page-background) 93%,transparent),color-mix(in srgb,var(--page-background) 82%,transparent) 60%,color-mix(in srgb,var(--page-background) 25%,transparent)),linear-gradient(to bottom,var(--page-background),transparent 16%,transparent 84%,var(--page-background))}
+  .wall-copy>p{max-width:310px;font-size:15px;margin-top:16px}
+  .wall-actions{flex-direction:column;align-items:stretch;width:min(280px,100%);margin:26px auto 0;gap:12px}
+  .wall-actions .button{width:100%;justify-content:center;min-height:52px}
+
+  /* Image slider */
+  .website[data-design=cinematic] .project-showcase-section{padding-block:30px 20px}
+  .project-showcase-navigation{margin-bottom:14px}
+
+  /* Project cards: logo and title on one line, short copy, the phone, then a full-width action. */
+  .website[data-design=cinematic] .project-stack .project-stack-face{grid-template-columns:auto minmax(0,1fr);grid-template-rows:auto auto auto minmax(0,1fr) auto;align-items:start;gap:0 14px;padding:20px 18px;border-radius:22px}
+  .website[data-design=cinematic] .project-stack :is(.project-card-body,.project-card-copy){display:contents}
+  .website[data-design=cinematic] .project-stack .project-card-logo{grid-area:1/1/3/2;width:58px;height:58px;align-self:center}
+  .website[data-design=cinematic] .project-stack .project-card-logo img{width:100%;height:100%;object-fit:contain}
+  .website[data-design=cinematic] .project-stack .project-card-category{grid-area:1/2/2/3;justify-self:start;font-size:11px;margin:0 0 6px}
+  .website[data-design=cinematic] .project-stack .project-card-copy h3{grid-area:2/2/3/3;font-size:19px;line-height:1.45;margin:0}
+  .website[data-design=cinematic] .project-stack .project-stack-face:not(:has(.project-card-logo)) :is(.project-card-category,h3){grid-column:1/-1}
+  .website[data-design=cinematic] .project-stack .project-card-copy p{grid-area:3/1/4/-1;margin-top:14px;font-size:13.5px;line-height:1.85;white-space:normal;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+  .website[data-design=cinematic] .project-stack .project-card-media{grid-area:4/1/5/-1;width:100%;height:clamp(220px,38svh,340px);margin-top:18px}
+  .website[data-design=cinematic] .project-stack .project-card-button{grid-area:5/1/6/-1;justify-self:stretch;justify-content:center;min-height:46px;margin-top:18px;font-size:13.5px}
+
+  /* Banner cards: reserve the banner's space before it loads. */
+  .work-showcase-banner[data-has-image=true]>img{aspect-ratio:auto 1600/754}
+  .website[data-design=cinematic] .work-showcase-grid{gap:16px}
+  .website[data-design=cinematic] .work-showcase-card{border-radius:22px}
+  .website[data-design=cinematic] .work-showcase-copy{padding:18px 18px 8px}
+  .website[data-design=cinematic] .work-showcase-copy>p{margin-bottom:6px}
+  .website[data-design=cinematic] .work-showcase-link{min-height:48px;display:inline-flex;align-items:center}
+
+  /* Services: title, copy and action share one edge. */
+  .website[data-design=cinematic] .service-grid-card>:is(h3,p,.service-grid-button){margin-inline:0!important;padding-inline-start:0}
+  .website[data-design=cinematic] .service-grid-card .service-grid-button,
+  .website[dir=rtl][data-design=cinematic] .service-grid-card .service-grid-button{grid-column:1/-1;justify-self:stretch;min-height:44px;padding:9px 40px;font-size:13px;margin-top:8px}
+  .website[data-design=cinematic] .service-grid-card .service-grid-image{grid-row:1/span 2}
+  .website[data-design=cinematic] .service-grid-card{grid-template-rows:auto 1fr auto}
+  .website[data-design=cinematic] .service-grid-about{min-height:44px}
+
+  /* Story: a swipeable row of cards instead of four screens of scrolling. */
+  .website[data-design=cinematic] .story>.section-heading{margin-bottom:22px}
+  .website[data-design=cinematic] .story-layout{display:block}
+  .website[data-design=cinematic] .story-steps{display:flex;align-items:stretch;gap:14px;margin-inline:-18px;padding:4px 18px 10px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:18px;overscroll-behavior-x:contain;scrollbar-width:none}
+  .website[data-design=cinematic] .story-steps::-webkit-scrollbar{display:none}
+  .website[data-design=cinematic] .story-steps>li,
+  .website[data-design=cinematic] .story-steps>li[data-active=true]{flex:0 0 min(82%,330px);scroll-snap-align:start;justify-content:flex-start;gap:10px;min-height:0;padding:20px 18px 10px;opacity:1;border:1px solid var(--cx-border);border-radius:22px;background:var(--cx-glass)}
+  .website[data-design=cinematic] .story-steps>li:only-child{flex-basis:100%}
+  .website[data-design=cinematic] .story-inline-device.device{order:-1;align-self:center;width:min(200px,74%);margin:0 0 12px}
+  .website[data-design=cinematic] .story:is([data-frame=browser],[data-frame=tablet]) .story-inline-device.device{width:100%}
+  .website[data-design=cinematic] .story-number{display:none}
+  .website[data-design=cinematic] .story-steps h3{font-size:19px;line-height:1.45}
+  .website[data-design=cinematic] .story-steps p{font-size:13.5px;line-height:1.85}
+  .website[data-design=cinematic] .story-link{min-height:44px;margin-top:auto}
+  .website[data-design=cinematic] .story-actions{margin-top:20px}
+
+  /* Benefits: rounded cards with the number above the title, nothing clipped. */
+  .website[data-design=cinematic] .benefits-section .feature-stack{gap:16px}
+  .website[data-design=cinematic] .benefits-section .benefit-face{display:block;padding:20px 20px 24px;border:1px solid color-mix(in srgb,var(--benefit-ink) 12%,transparent);border-radius:22px}
+  .website[data-design=cinematic] .benefits-section .benefit-number{display:block;width:max-content;font-size:32px;line-height:1.2;margin-bottom:8px}
+  .website[data-design=cinematic] .benefit-copy{border:0;padding:0}
+  .website[data-design=cinematic] .benefit-copy h3{font-size:19px;line-height:1.45;margin-bottom:16px}
+  .website[data-design=cinematic] .benefit-copy li{font-size:13.5px}
+
+  /* Project pages */
+  .website[data-design=cinematic] .project-detail{padding-top:36px!important}
+  .project-back{min-height:44px;margin-bottom:10px}
+  .website[data-design=cinematic] .project-technologies li{font-size:12px}
+}
