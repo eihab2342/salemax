@@ -236,8 +236,13 @@
 .website[data-design=cinematic] .footer-signature>span{font:800 clamp(64px,17vw,260px)/1 var(--site-font);letter-spacing:-.06em;background:linear-gradient(180deg,var(--ink) 15%,color-mix(in srgb,var(--primary) 60%,transparent) 70%,transparent);-webkit-background-clip:text;background-clip:text;color:transparent;transition:letter-spacing .8s var(--cx-ease)}
 .website[data-design=cinematic] .footer-signature:hover>span{letter-spacing:-.03em}
 .website[data-design=cinematic] .footer-signature>svg{display:none}
-.website[data-design=cinematic] .site-footer .social-links a{border:1px solid var(--cx-border);border-radius:50%;transition:background .3s,border-color .3s,color .3s}
-.website[data-design=cinematic] .site-footer .social-links a:hover{background:var(--primary);border-color:var(--primary);color:#fff}
+/* Pill, not 50%: on wide screens the link carries its label, and 50% squashes it into an ellipse. */
+.website[data-design=cinematic] .site-footer .social-links a{border:1px solid var(--cx-border);border-radius:999px;color:var(--ink);transition:background .3s,border-color .3s,color .3s,transform .3s,box-shadow .3s}
+.website[data-design=cinematic] .site-footer .social-links a:is(:hover,:focus-visible){background:var(--primary);border-color:var(--primary);color:#fff;transform:translateY(-2px);box-shadow:0 12px 26px -12px var(--primary)}
+/* The link cursor's tinted ring would sit on top of the solid button and wash out its label. */
+body:has(.site-footer .social-links a:hover) .cx-pointer::before{opacity:0}
+@media(min-width:1101px){.website[data-design=cinematic] .site-footer .social-links a{min-height:42px;padding-block:8px;padding-inline:14px 18px;gap:9px;font-size:14px;font-weight:600}}
+@media(prefers-reduced-motion:reduce){.website[data-design=cinematic] .site-footer .social-links a:hover{transform:none}}
 .website[data-design=cinematic] .footer-columns .rich-nav-link:hover{color:var(--primary)}
 .website[data-design=cinematic] .floating-contact{box-shadow:0 15px 40px -10px var(--primary)}
 .website[data-design=cinematic] .reading-progress{background:linear-gradient(90deg,var(--primary),var(--cx-soft))}
