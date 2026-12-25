@@ -137,12 +137,12 @@ return [
             'preview_columns' => $list('مراحل عرض النظام', ['title' => $text('المرحلة'), 'color' => $text('اللون', 'color'),
                 'cards' => $list('البطاقات', ['name' => $text('العنوان'), 'description' => $text('الوصف'), 'tag' => $text('الوسم'), 'initials' => $text('حروف الصورة الرمزية')])]),
             'preview_badge' => $text('عنوان البطاقة العائمة'), 'preview_badge_text' => $text('وصف البطاقة العائمة'),
-            'screens' => $list('شاشات الهيرو 3D (التصميم السينمائي): الأولى في النص والباقي على الجناب', [
+            'screens' => $list('صور الدايرة المتحركة في الهيرو (من 10 إلى 14 صورة، المقاس المناسب 800×1000)', [
                 'image' => $text('صورة / GIF / فيديو الشاشة', 'image'),
                 'frame' => ['label' => 'نوع الجهاز', 'type' => 'select', 'options' => ['browser', 'phone', 'tablet']],
                 'domain' => $text('الدومين في شريط المتصفح'),
                 'scroll_screen' => $text('تمرير الشاشة تلقائيًا (للصور الطويلة)', 'boolean'),
-            ]),
+            ]) + ['max' => 14],
         ]],
         'features' => ['label' => 'المميزات ووحدات النظام', 'fields' => $heading + [
             'layout' => ['label' => 'طريقة عرض المميزات (stacked = كروت متراكبة، bento = شبكة)', 'type' => 'select', 'options' => ['stacked', 'bento']],
@@ -212,8 +212,9 @@ return [
             'slide_ratio' => ['label' => 'أبعاد صور المشاريع', 'type' => 'select', 'options' => ['wide', 'landscape', 'square', 'portrait']],
             'image_fit' => ['label' => 'ملاءمة صور المشاريع', 'type' => 'select', 'options' => ['contain', 'cover']],
             'items' => $list('الوسائط', [
-                'title' => $text('العنوان'), 'image' => $text('الصورة', 'image'), 'alt' => $text('وصف الصورة'),
+                'title' => $text('العنوان'), 'description' => $text('وصف يظهر في معرض المشروع', 'textarea'), 'image' => $text('الصورة', 'image'), 'alt' => $text('وصف الصورة'),
                 'url' => $text('رابط المشروع', 'url'), 'video_url' => $text('رابط الفيديو', 'url'),
+                'gallery' => $list('صور إضافية تظهر في معرض المشروع', ['image' => $text('الصورة', 'image'), 'alt' => $text('وصف الصورة')]),
             ]),
         ]],
     ],
@@ -260,6 +261,7 @@ return [
             'layout' => ['label' => 'تصميم الفوتر', 'type' => 'select', 'options' => ['directory', 'classic']],
             'title' => $text('عنوان دليل الروابط'), 'social_title' => $text('عنوان روابط التواصل الاجتماعي'), 'hide_wordmark' => $text('إخفاء اسم العلامة الكبير', 'boolean'),
             'description' => $text('الوصف', 'textarea'), 'copyright' => $text('حقوق النشر'),
+            'owner_name' => $text('اسم الشركة المالكة (يظهر كرابط داخل سطر حقوق النشر)'), 'owner_url' => $text('رابط الشركة المالكة', 'url'),
             'columns' => $list('أعمدة الروابط', ['title' => $text('العنوان'), 'hidden' => $text('إخفاء العنصر', 'boolean'), 'links' => $list('الروابط', $richLink)]),
             'legal_links' => $list('روابط السياسات أسفل الفوتر', $richLink),
         ]],

@@ -475,6 +475,10 @@
     "القائمة الفرعية": "Submenu",
     "الفوتر": "Footer",
     "حقوق النشر": "Copyright",
+    "وصف يظهر في معرض المشروع": "Description shown in the project viewer",
+    "صور إضافية تظهر في معرض المشروع": "Extra images shown in the project viewer",
+    "اسم الشركة المالكة (يظهر كرابط داخل سطر حقوق النشر)": "Owner company name (shown as a link inside the copyright line)",
+    "رابط الشركة المالكة": "Owner company link",
     "أعمدة الروابط": "Link columns",
     "الروابط": "Links",
     "بيانات التواصل": "Contact details",
@@ -828,5 +832,5 @@
     "شاشة الموبايل (صورة / GIF / فيديو)": "Mobile screen (image / GIF / video)",
     "تمرير الشاشات تلقائيًا (للصور الطويلة)": "Auto-scroll the screens (for long screenshots)",
     "أرقام ونتائج المشروع": "Project figures and results",
-    "شاشات الهيرو 3D (التصميم السينمائي): الأولى في النص والباقي على الجناب": "Hero 3D screens (cinematic design): first in the centre, the rest at the sides"
+    "صور الدايرة المتحركة في الهيرو (من 10 إلى 14 صورة، المقاس المناسب 800×1000)": "Rotating hero ring images (10 to 14 images, best size 800×1000)"
 }
