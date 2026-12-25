@@ -3,6 +3,7 @@ export type NavItem = ButtonData & { description?: string | null; icon?: string 
 export type Item = {
   title?: string | null; name?: string | null; label?: string | null; text?: string | null;
   description?: string | null; image?: string | null; alt?: string | null; icon?: string | null;
+  gallery?: { image?: string | null; alt?: string | null }[];
   logo?: string | null; background?: string | null;
   url?: string | null; link_label?: string | null; tag?: string | null; category?: string | null; anchor?: string | null;
   value?: string | null; role?: string | null; company?: string | null; quote?: string | null;

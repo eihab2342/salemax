@@ -3,7 +3,8 @@
 import { useEffect, useRef, useState } from 'react';
 import { ArrowLeft, ArrowRight } from 'lucide-react';
 import type { Content, SiteContext } from '@/lib/types';
-import { safeUrl, siteHref } from '@/lib/links';
+import { safeUrl } from '@/lib/links';
+import { ProjectViewer } from './project-viewer';
 
 export function ProjectShowcase({ content, context, enabled, mobile }: { content: Content; context: SiteContext; enabled: boolean; mobile: boolean }) {
   const items = (content.items || []).filter(item => { const url = safeUrl(item.image); return url && /^(https?:\/\/|\/)/i.test(url); });
@@ -19,8 +20,9 @@ export function ProjectShowcase({ content, context, enabled, mobile }: { content
   const [focused, setFocused] = useState(false);
   const [touching, setTouching] = useState(false);
   const [copies, setCopies] = useState(2);
+  const [viewing, setViewing] = useState<number | null>(null);
   const en = context.locale === 'en';
-  const running = allowed && !(content.pause_on_hover === true && hovering) && !focused && !touching && !dragging;
+  const running = allowed && viewing === null && !(content.pause_on_hover === true && hovering) && !focused && !touching && !dragging;
 
   const navigate = (direction: number) => {
     const node = viewport.current, group = firstGroup.current;
@@ -84,10 +86,11 @@ export function ProjectShowcase({ content, context, enabled, mobile }: { content
   if (!items.length) return context.preview ? <div className="container project-showcase-empty">{en ? 'Add project images from this section’s Content tab to display the slider.' : 'أضف صور المشاريع من تبويب المحتوى في هذا القسم لعرض السلايدر.'}</div> : null;
   const group = (duplicate: boolean, copy = 0) => <div className="project-showcase-group" key={duplicate ? `copy-${copy}` : 'original'} ref={duplicate ? undefined : firstGroup} aria-hidden={duplicate || undefined}>
     {items.map((item, index) => {
-      const href = siteHref(item.url, context);
-      const image = <img src={safeUrl(item.image)} alt={duplicate ? '' : item.alt || item.title || (en ? `Project ${index + 1}` : `مشروع ${index + 1}`)} loading="lazy" draggable={false} />;
+      const name = item.alt || item.title || (en ? `Project ${index + 1}` : `مشروع ${index + 1}`);
       return <div className="project-showcase-card" dir={context.locale === 'ar' ? 'rtl' : 'ltr'} key={index}>
-        {href ? <a href={href} tabIndex={duplicate ? -1 : undefined}>{image}</a> : image}
+        <button type="button" className="project-showcase-open" tabIndex={duplicate ? -1 : undefined} aria-label={duplicate ? undefined : (en ? `View ${name}` : `اعرض ${name}`)} aria-haspopup="dialog" onClick={() => setViewing(index)}>
+          <img src={safeUrl(item.image)} alt={duplicate ? '' : name} loading="lazy" draggable={false} />
+        </button>
       </div>;
     })}
   </div>;
@@ -105,20 +108,20 @@ export function ProjectShowcase({ content, context, enabled, mobile }: { content
       onPointerDown={event => {
         if (event.pointerType !== 'mouse' || event.button !== 0) return;
         interactionUntil.current = performance.now() + 2000;
-        const node = event.currentTarget, width = firstGroup.current?.getBoundingClientRect().width || 0;
-        if (allowed && width > 0) node.scrollLeft = ((node.scrollLeft % width) + width) % width + width;
-        drag.current = { active: true, moved: false, x: event.clientX, position: node.scrollLeft };
+        drag.current = { active: true, moved: false, x: event.clientX, position: event.currentTarget.scrollLeft };
         setDragging(true);
       }}
       onPointerMove={event => {
         if (!drag.current.active) return;
         const delta = event.clientX - drag.current.x;
         if (!drag.current.moved && Math.abs(delta) < 6) return;
+        const node = event.currentTarget, width = firstGroup.current?.getBoundingClientRect().width || 0;
+        // Recentre the looping track only once a real drag starts: doing it on press moved a different copy under the pointer and swallowed plain clicks.
+        if (!drag.current.moved && allowed && width > 0) drag.current.position = node.scrollLeft = ((node.scrollLeft % width) + width) % width + width;
         drag.current.moved = true;
-        event.currentTarget.setPointerCapture(event.pointerId);
+        node.setPointerCapture(event.pointerId);
         setDragging(true);
         let position = drag.current.position - delta;
-        const width = firstGroup.current?.getBoundingClientRect().width || 0;
         if (allowed && width > 0) {
           while (position < width / 2) { position += width; drag.current.position += width; }
           while (position > width * 1.5) { position -= width; drag.current.position -= width; }
@@ -144,5 +147,6 @@ export function ProjectShowcase({ content, context, enabled, mobile }: { content
       onWheel={event => { if (Math.abs(event.deltaX) > Math.abs(event.deltaY)) interactionUntil.current = performance.now() + 1500; }}>
       <div className="project-showcase-track">{group(false)}{allowed && Array.from({ length: copies }, (_, index) => group(true, index))}</div>
     </div>
+    {viewing !== null && <ProjectViewer items={items} start={viewing} context={context} onClose={() => setViewing(null)} />}
   </div>;
 }

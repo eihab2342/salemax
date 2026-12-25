@@ -1,0 +1,16 @@
+/* Native scrolling: no blurred sticky surface or duplicate cinematic reveals. */
+.website[data-design=cinematic] .compact-header,
+.website[data-design=cinematic] .compact-header .mobile-nav:not([hidden]){
+  -webkit-backdrop-filter:none;
+  backdrop-filter:none;
+  background:var(--page-background);
+}
+.website[data-design=cinematic] .motion-reveal.in-view{
+  animation-name:salemax-rise;
+  animation-duration:400ms;
+}
+.website[data-design=cinematic] .section-heading h2 :is(span,em){animation:none}
+.website[data-design=cinematic] .cx-backdrop{contain:strict}
+.website[data-design=cinematic] :is(.wall-section,.story-section,.spot-section,.cxh)[data-live=false] *,
+.website[data-design=cinematic] :is(.wall-section,.story-section,.spot-section,.cxh)[data-live=false] *::before,
+.website[data-design=cinematic] :is(.wall-section,.story-section,.spot-section,.cxh)[data-live=false] *::after{animation-play-state:paused!important}

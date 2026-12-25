@@ -47,16 +47,20 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
       pointerX = event.clientX; pointerY = event.clientY;
       if (!pointerFrame) pointerFrame = requestAnimationFrame(updatePointer);
     };
+    const hero = site.querySelector<HTMLElement>('.hero');
+    let scrollDistance = 0;
+    let wasScrolled: boolean | undefined;
+    const measure = () => { scrollDistance = Math.max(0, document.documentElement.scrollHeight - window.innerHeight); scroll(); };
     const draw = () => {
       frame = 0;
-      const distance = document.documentElement.scrollHeight - window.innerHeight;
+      const distance = scrollDistance;
       // Scoped to the bar itself: a custom property on .website would restyle the whole page every scroll frame.
-      bar?.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
-      site.dataset.scrolled = String(window.scrollY > 20);
-      const hero = site.querySelector<HTMLElement>('.hero');
+      if (options.progress) bar?.style.setProperty('--reading-progress', distance > 0 ? String(Math.min(1, Math.max(0, window.scrollY / distance))) : '0');
+      const scrolled = window.scrollY > 20;
+      if (scrolled !== wasScrolled) { site.dataset.scrolled = String(scrolled); wasScrolled = scrolled; }
       if (hero && !disabled() && options.parallax && pointer.matches && hero.dataset.sectionMotion !== 'none') {
         site.style.setProperty('--hero-scroll', `${Math.min(26, Math.max(0, -hero.getBoundingClientRect().top * .055))}px`);
-      } else site.style.removeProperty('--hero-scroll');
+      }
     };
     const scroll = () => { resetPointer(); if (!frame) frame = requestAnimationFrame(draw); };
     const scan = () => {
@@ -88,9 +92,9 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
       site.querySelectorAll('.motion-reveal:not(.in-view)').forEach(node => observer?.observe(node));
       scan();
     };
-    configure(); draw();
+    configure(); measure();
     window.addEventListener('scroll', scroll, { passive: true });
-    window.addEventListener('resize', scroll);
+    window.addEventListener('resize', measure);
     motion.addEventListener('change', configure);
     small.addEventListener('change', configure);
     pointer.addEventListener('change', resetPointer);
@@ -112,11 +116,11 @@ export function ExperienceEffects({ settings }: { settings?: MotionSettings }) {
       scanFrame = requestAnimationFrame(scan);
     });
     mutation.observe(site, { childList: true, subtree: true, attributes: true, attributeFilter: ['data-section-motion', 'data-motion-once'] });
-    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(scroll) : undefined;
+    const resize = typeof ResizeObserver !== 'undefined' ? new ResizeObserver(measure) : undefined;
     resize?.observe(site);
     return () => {
       observer?.disconnect(); resize?.disconnect(); mutation.disconnect(); resetPointer(); cancelAnimationFrame(frame); cancelAnimationFrame(scanFrame);
-      window.removeEventListener('scroll', scroll); window.removeEventListener('resize', scroll);
+      window.removeEventListener('scroll', scroll); window.removeEventListener('resize', measure);
       motion.removeEventListener('change', configure);
       small.removeEventListener('change', configure);
       pointer.removeEventListener('change', resetPointer);
